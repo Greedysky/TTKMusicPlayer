@@ -21,7 +21,7 @@ DecoderProperties DecoderGMEFactory::properties() const
     properties.name = tr("GME Plugin");
     properties.shortName = "gme";
     properties.filters << "*.ay" << "*.gbs" << "*.gym" << "*.hes" << "*.kss" << "*.nsf" << "*.nsfe";
-    properties.filters << "*.sap" << "*.spc" << "*.vgm" << "*.vgz";
+    properties.filters << "*.sap" << "*.spc" << "*.sp2" << "*.vgm" << "*.vgz";
     properties.description = "Game Music Emulator File";
     properties.protocols << "file" << "gme";
     properties.hasSettings = true;
