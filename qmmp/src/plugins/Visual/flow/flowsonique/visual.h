@@ -23,21 +23,20 @@
 // that is required to have a body.
 
 
-
-#define ALPHA_MASK	0xFF000000
-#define RED_MASK	0x00FF0000
-#define GREEN_MASK	0x0000FF00
-#define BLUE_MASK	0x000000FF
+#define ALPHA_MASK	0xFF000000u
+#define RED_MASK	0x00FF0000u
+#define GREEN_MASK	0x0000FF00u
+#define BLUE_MASK	0x000000FFu
 
 #define ALPHA_SHIFT	24
 #define RED_SHIFT	16
 #define GREEN_SHIFT 8
 #define BLUE_SHIFT	0
 
-#define AlphaByte(x)	(((x))>>ALPHA_SHIFT)
-#define RedByte(x)		(((x) & RED_MASK)>>RED_SHIFT)
-#define GreenByte(x)	(((x) & GREEN_MASK)>>GREEN_SHIFT)
-#define BlueByte(x)		(((x) & BLUE_MASK)>>BLUE_SHIFT)
+#define AlphaByte(x)	(((x) & ALPHA_MASK) >> ALPHA_SHIFT)
+#define RedByte(x)		(((x) & RED_MASK) >> RED_SHIFT)
+#define GreenByte(x)	(((x) & GREEN_MASK) >> GREEN_SHIFT)
+#define BlueByte(x)		(((x) & BLUE_MASK) >> BLUE_SHIFT)
 
 
 // files should be renamed from .DLL to .SVP
@@ -55,7 +54,7 @@
 #define SONIQUEVISPROC		0x0004		// set if you want to allow Soniques user pref vis to affect your vis
 										//   for example - blur, smoke and zoom
 
-#pragma pack (push, 8)
+#pragma pack(push, 8)
 
 typedef struct 
 {
@@ -91,7 +90,7 @@ typedef struct _VisInfo
 
 	void	(*Initialize)(void);		// Called some time before your plugin is asked to render for
 										// the first time
-	BOOL	(*Render)( unsigned int *Video, int width, int height, int pitch, VisData* pVD);
+	BOOL	(*Render)(unsigned int *Video, int width, int height, int pitch, VisData* pVD);
 										// Called for each frame. Pitch is in pixels and can be negative.
 										// Render like this:
 										// for(y = 0; y < height; y++)
@@ -106,22 +105,22 @@ typedef struct _VisInfo
 										//    _ASSERT( x >= 0 && x < width && y >= 0 && y < height );
 										//	  Video[y*pitch+x] = Pixel;
 										// }
-	BOOL	(*SaveSettings)( char* FileName );
+	BOOL	(*SaveSettings)(char* FileName);
 										// Use WritePrivateProfileString to save settings when this is called
 										// Example:
 										// WritePrivateProfileString("my plugin", "brightness", "3", FileName);
-	BOOL	(*OpenSettings)( char* FileName );
+	BOOL	(*OpenSettings)(char* FileName);
 										// Use GetPrivateProfileString similarly:
 										// char BrightnessBuffer[256];
 										// GetPrivateProfileString("my plugin", "brightness", "3", BrightnessBuffer, sizeof(BrightnessBuffer), FileName);
 
-	BOOL	(*Deinit)( );
-	BOOL	(*Clicked)( int x, int y, int buttons );
-	BOOL	(*ReceiveQueryInterface)( QueryInterface* Interface );
+	BOOL	(*Deinit)(void);
+	BOOL	(*Clicked)(int x, int y, int buttons);
+	BOOL	(*ReceiveQueryInterface)(QueryInterface* Interface);
 
 } VisInfo;
 
-//#pragma pack (pop, 8)
+#pragma pack(pop)
 
 
 // DLL exports this function - it should return a pointer to a static structure

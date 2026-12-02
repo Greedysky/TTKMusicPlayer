@@ -11,7 +11,9 @@ contains(CONFIG, BUILD_DEMO){
 
 win32{
     equals(QT_MAJOR_VERSION, 6){ #Qt6
-        greaterThan(QT_MINOR_VERSION, 7){ #6.8
+        greaterThan(QT_MINOR_VERSION, 11){ #6.12
+            GCC_VERSION = 1510
+        }else:greaterThan(QT_MINOR_VERSION, 7){ #6.8
             GCC_VERSION = 1310
         }else:greaterThan(QT_MINOR_VERSION, 1){ #6.2
             GCC_VERSION = 1120
