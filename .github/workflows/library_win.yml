@@ -9,7 +9,7 @@ jobs:
     name: Build on mingw
     strategy:
       matrix:
-        version: [492, 530, 730, 810, 1120, 1310]
+        version: [492, 530, 730, 810, 1120, 1310, 1510]
         arch: [32, 64]
         os: [windows-2022]
         include:
@@ -25,6 +25,8 @@ jobs:
           - version: 1120
             arch: 32
           - version: 1310
+            arch: 32
+          - version: 1510
             arch: 32
 
     env:
@@ -128,7 +130,7 @@ jobs:
           7z x libcddb-1.3.2.7z -olibcddb
           cd libcddb
           export PATH=${{env.UNIX_MINGW_PATH}}:$PATH
-          ./configure --prefix=${{env.UNIX_INSTALL_PATH}}/libcddb CFLAGS="-O3" CXXFLAGS="-O3" --enable-static --disable-shared --without-cdio
+          ./configure --prefix=${{env.UNIX_INSTALL_PATH}}/libcddb CFLAGS="-O3 -Wno-incompatible-pointer-types" CXXFLAGS="-O3 -Wno-incompatible-pointer-types" --enable-static --disable-shared --without-cdio
           # fix build for regex
           echo "#define HAVE_REGEX_H 1" >> config.h
           cp ${{env.UNIX_MINGW_OPT_PATH}}/include/regex.h include/cddb
