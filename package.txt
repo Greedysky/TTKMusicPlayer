@@ -1,4 +1,4 @@
-///Update time 2026-11-30
+///Update time 2026-12-16
 
 adplug-2.4.0	https://github.com/adplug/adplug
 enca-1.22	https://github.com/Project-OSS-Revival/enca
@@ -12,13 +12,13 @@ libbs2b-3.1.0	https://sourceforge.net/projects/bs2b
 libcddb-1.3.2	https://sourceforge.net/projects/libcddb
 libcdio-paranoia-release-10.2-2.0.2	https://github.com/libcdio/libcdio-paranoia
 libcdio-release-2.1.0	https://github.com/libcdio/libcdio
-libmpg123-1.33.7	https://sourceforge.net/projects/mpg123
+libmpg123-1.34.1	https://sourceforge.net/projects/mpg123
 libmpcdec_r475	https://files.musepack.net/source/musepack_src_r475.tar.gz
 libogg-1.3.6	https://ftp.osuosl.org/pub/xiph/releases/ogg
 libopenmpt-0.4.56	https://lib.openmpt.org/libopenmpt
 libprojectm-2.2.1(v4.1.8)	https://github.com/projectM-visualizer/projectm
 libsamplerate-0.2.2		https://github.com/libsndfile/libsamplerate
-libsidplayfp-2.16.1.patch(v3.1.2)	https://github.com/libsidplayfp/libsidplayfp
+libsidplayfp-2.16.1.patch(v3.2.0)	https://github.com/libsidplayfp/libsidplayfp
 libsndfile-1.2.2	https://github.com/libsndfile/libsndfile
 libvorbis-1.3.7	https://ftp.osuosl.org/pub/xiph/releases/vorbis
 mp3gain-1_5_2(v1_6_2)	http://mp3gain.sourceforge.net/download.php
@@ -48,14 +48,14 @@ ttk-1.2.14
 -liborganya	 https://github.com/xbmc/audiodecoder.organya
                  https://bitbucket.org/wothke/webpixel
 -libpsf		 https://github.com/sasq64/musicplayer
--libqoa		 https://github.com/phoboslab/qoa 93b0680030d1312e7a2829e53272353cc1de6ece
+-libqoa		 https://github.com/phoboslab/qoa e01e0657aa2759c920c13515b98aec67c712168a
 -libs98		 https://github.com/sasq64/musicplayer
 -libsc68-2.2.1	 https://sourceforge.net/projects/sc68
 -libsonic	 https://github.com/waywardgeek/sonic b93885dcb70aae50c6f76b0fe4e0868f029a077e
 -libsoundmon	 http://www.brianpostma.com (unfortunately down now)
                  https://github.com/arnaud-neny/rePlayer
 -libstsound	 https://github.com/arnaud-carre/StSound
--libtfmx-1.0.17	 https://github.com/mschwendt/libtfmxaudiodecoder
+-libtfmx-1.0.18	 https://github.com/mschwendt/libtfmxaudiodecoder
 -libuade-3.05	 http://www.zakalwe.fi/uade/
                  https://gitlab.com/uade-music-player/uade 8d77cd773e10d33de44f2b6c52201bb54732b701
 -libv2m-20260725 https://github.com/jgilje/v2m-player
