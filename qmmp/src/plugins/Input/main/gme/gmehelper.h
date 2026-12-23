@@ -34,7 +34,9 @@ public:
     GMEHelper();
     ~GMEHelper();
 
+    void unload();
     Music_Emu *load(const QString &path, int sample_rate = 44100);
+
     TrackInfoList createPlayList(TrackInfo::Parts parts);
     int fadeLength();
 

@@ -19,7 +19,7 @@ bool DecoderGME::initialize()
     if(track > count || track < 0)
     {
         qWarning("DecoderGME: track number is out of range");
-        gme_delete(m_emu);
+        m_helper.unload();
         m_emu = nullptr;
         return false;
     }

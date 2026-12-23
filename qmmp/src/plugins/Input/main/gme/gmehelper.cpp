@@ -11,17 +11,21 @@ GMEHelper::GMEHelper()
 
 GMEHelper::~GMEHelper()
 {
+    unload();
+}
+
+void GMEHelper::unload()
+{
     if(m_emu)
-        gme_delete(m_emu);
-    m_emu = nullptr;
+    {
+         gme_delete(m_emu);
+         m_emu = nullptr;
+    }
 }
 
 Music_Emu *GMEHelper::load(const QString &path, int sample_rate)
 {
-    if(m_emu)
-        gme_delete(m_emu);
-    m_emu = nullptr;
-
+    unload();
     m_path = path.contains("://") ? TrackInfo::pathFromUrl(path) : path;
 
     const char *err = nullptr;

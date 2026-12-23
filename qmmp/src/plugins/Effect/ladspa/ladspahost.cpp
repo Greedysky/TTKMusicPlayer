@@ -13,6 +13,12 @@ LADSPAHost* LADSPAHost::m_instance = nullptr;
 
 /* Based on xmms_ladspa */
 
+LADSPAEffect::~LADSPAEffect()
+{
+    qDeleteAll(controls);
+    controls.clear();
+}
+
 LADSPAHost::LADSPAHost(QObject *parent)
     : QObject(parent)
 {
@@ -151,16 +157,18 @@ void LADSPAHost::findModules(const QString &path)
         {
             if(LADSPA_IS_INPLACE_BROKEN(descriptor->Properties))
             {
+                ++k;
                 qWarning("LADSPAHost: plugin %s is ignored due to LADSPA_PROPERTY_INPLACE_BROKEN property", descriptor->Name);
                 continue;
             }
+
             LADSPAPlugin *plugin = new LADSPAPlugin;
             plugin->name = descriptor->Name;
             plugin->id = k;
             plugin->unique_id = descriptor->UniqueID;
             plugin->desc = descriptor;
             m_plugins.append(plugin);
-            k++;
+            ++k;
         }
     }
 }
