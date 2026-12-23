@@ -29,14 +29,18 @@ bool DecoderGME::initialize()
 
     gme_start_track(m_emu, track - 1);
     gme_info_t *track_info;
-    if(!gme_track_info(m_emu, &track_info, track - 1))
+
+    const char *err = gme_track_info(m_emu, &track_info, track - 1);
+    if(err)
     {
-        if(track_info->length <= 0)
-            track_info->length = track_info->intro_length + track_info->loop_length * 2;
+        qWarning("DecoderGME: gme error: %s", err);
+        m_helper.unload();
+        m_emu = nullptr;
+        return false;
     }
 
-    if(!track_info)
-        return false;
+    if(track_info->length <= 0)
+        track_info->length = track_info->intro_length + track_info->loop_length * 2;
 
     if(track_info->length <= 0)
         track_info->length = (long) (2.5 * 60 * 1000); //track_info->play_length;

@@ -74,11 +74,14 @@ TrackInfoList GMEHelper::createPlayList(TrackInfo::Parts parts)
     for(int i = 1; i <= count; ++i)
     {
         TrackInfo raw, *info = &raw;
-        if(!gme_track_info(m_emu, &track_info, i-1))
+        if(gme_track_info(m_emu, &track_info, i-1))
         {
-            if(track_info->length <= 0)
-                track_info->length = track_info->intro_length + track_info->loop_length * 2;
+            playlist.clear();
+            return playlist;
         }
+
+        if(track_info->length <= 0)
+            track_info->length = track_info->intro_length + track_info->loop_length * 2;
 
         if(track_info->length <= 0)
             track_info->length = (long) (2.5 * 60 * 1000);
