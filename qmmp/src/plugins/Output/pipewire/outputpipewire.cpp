@@ -273,7 +273,7 @@ qint64 OutputPipeWire::writeAudio(unsigned char *data, qint64 maxSize)
 
     if(m_buffer_at == m_bufferSize)
     {
-        if (pw_thread_loop_timed_wait(m_loop, 1) != 0)
+        if(pw_thread_loop_timed_wait(m_loop, 1) != 0)
         {
             pw_thread_loop_unlock(m_loop);
             return 0;
@@ -438,7 +438,7 @@ void OutputPipeWire::onCoreEventDone(void *data, uint32_t id, int seq)
 {
     OutputPipeWire *o = static_cast<OutputPipeWire*>(data);
 
-    if (id == PW_ID_CORE && seq == o->m_coreInitSeq)
+    if(id == PW_ID_CORE && seq == o->m_coreInitSeq)
     {
         spa_hook_remove(&o->m_registryListener);
         spa_hook_remove(&o->m_coreListener);
