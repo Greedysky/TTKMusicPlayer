@@ -175,6 +175,11 @@ set(LXENGINE_SOURCE_FILES
   qlxengine/quickjs/quickjs.c
 )
 
+if(MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 8 AND CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_EQUAL "8.1.0")
+  # GCC 8.1 emits invalid SEH unwind offsets for this file at -O2 and -O3.
+  set_source_files_properties(qlxengine/quickjs/quickjs.c PROPERTIES COMPILE_OPTIONS "-O1")
+endif()
+
 if(WIN32)
   add_definitions(-DWIN32_LEAN_AND_MEAN)
   add_definitions(-D_WIN32_WINNT=0x0601)
