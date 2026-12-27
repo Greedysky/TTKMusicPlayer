@@ -39,7 +39,7 @@ void MusicKWDiscoverListRequest::downloadFinished()
             {
                 const QVariantList &datas = value["musiclist"].toList();
                 int where = datas.count();
-                where = (where > 0) ? TTK::random(where) : 0;
+                where = (where > 0) ? TTK::Random::bounded(where) : 0;
 
                 int counter = 0;
                 for(const QVariant &var : qAsConst(datas))

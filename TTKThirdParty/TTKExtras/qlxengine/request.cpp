@@ -20,20 +20,20 @@ TTKString httpGet(const TTKString &url)
     QNetworkRequest request(QUrl(QString::fromStdString(url)));
     TTK::setUserAgentHeader(&request, TTK_STR_CAT(_A, _B, _C, _D));
     TTK::setContentTypeHeader(&request, "application/json");
-    return TTK::syncNetworkQueryForGet(&request).toStdString();
+    return TTK::syncNetworkQueryForGet(&request).constData();
 }
 
 TTKString httpPost(const TTKString &url, const TTKString &body, const TTKString &contentType)
 {
     QNetworkRequest request(QUrl(QString::fromStdString(url)));
     TTK::setUserAgentHeader(&request, TTK_STR_CAT(_A, _B, _C, _D));
-    TTK::setContentTypeHeader(&request, QByteArray::fromStdString(contentType));
-    return TTK::syncNetworkQueryForPost(&request, QByteArray::fromStdString(body)).toStdString();
+    TTK::setContentTypeHeader(&request, contentType.data());
+    return TTK::syncNetworkQueryForPost(&request, body.data()).constData();
 }
 
 TTKString toHex(const TTKUInt8Vector& data)
 {
-    return toByteArray(data).toHex().toStdString();
+    return toByteArray(data).toHex().constData();
 }
 
 TTKUInt8Vector md5(const TTKUInt8Vector& data)

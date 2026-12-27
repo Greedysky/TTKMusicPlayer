@@ -19,6 +19,9 @@
 QT += network
 CONFIG += warn_off
 
+QMAKE_CFLAGS += -std=gnu11
+win32:DEFINES += WIN32_LEAN_AND_MEAN _WIN32_WINNT=0x0600
+
 INCLUDEPATH += $$PWD
 
 HEADERS += \

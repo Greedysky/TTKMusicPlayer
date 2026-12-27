@@ -167,7 +167,7 @@ MusicDownloadBatchTableWidget::MusicDownloadBatchTableWidget(QWidget *parent)
     TTK::Widget::setTransparent(this, QColor(220, 220, 220));
 #endif
 
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_timer = new QTimer(this);
     connect(m_timer, SIGNAL(timeout()), SLOT(timeout()));
@@ -240,7 +240,7 @@ void MusicDownloadBatchTableWidget::timeout()
 
 void MusicDownloadBatchTableWidget::generateTimer()
 {
-    m_timer->start((5 + TTK::random(5)) * TTK_DN_S2MS); // (5-10)s
+    m_timer->start((5 + TTK::Random::bounded(5)) * TTK_DN_S2MS); // (5-10)s
 }
 
 

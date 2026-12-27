@@ -253,8 +253,8 @@ void MusicAlbumQueryWidget::createLabels()
     numberLabel->setAlignment(Qt::AlignCenter);
     numberLabel->setStyleSheet(TTK::UI::FontStyle06 + TTK::UI::ColorStyle11);
 
-    const int number = 7 + TTK::random(3);
-    numberLabel->setText(QString("%1.%2").arg(number).arg(TTK::random(10)));
+    const int number = 7 + TTK::Random::bounded(3);
+    numberLabel->setText(QString("%1.%2").arg(number).arg(TTK::Random::bounded(10)));
     topRightLayout->addWidget(numberLabel, 0, 0);
     topRightLayout->addWidget(new MusicRatingLabel(std::ceil(number / 2.0), topRightWidget), 0, 1, 1, 6);
 

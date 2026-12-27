@@ -4,14 +4,23 @@
 #  include <QRandomGenerator>
 #endif
 
-void TTK::initRandom()
+void TTK::Random::init()
 {
 #if !TTK_QT_VERSION_CHECK(5,10,0)
     qsrand(QDateTime::currentMSecsSinceEpoch());
 #endif
 }
 
-int TTK::random(int value)
+int TTK::Random::generate()
+{
+#if TTK_QT_VERSION_CHECK(5,10,0)
+    return QRandomGenerator::global()->generate();
+#else
+    return qrand();
+#endif
+}
+
+int TTK::Random::bounded(int value)
 {
 #if TTK_QT_VERSION_CHECK(5,10,0)
     return QRandomGenerator::global()->bounded(value);
@@ -19,7 +28,6 @@ int TTK::random(int value)
     return qrand() % value;
 #endif
 }
-
 
 
 TTKTime::TTKTime() noexcept

@@ -214,15 +214,22 @@ public:
  */
 namespace TTK
 {
+namespace Random
+{
     /*!
      * Init random value seed.
      */
-    TTK_MODULE_EXPORT void initRandom();
+    TTK_MODULE_EXPORT void init();
+    /*!
+     * Generate random value.
+     */
+    TTK_MODULE_EXPORT int generate();
     /*!
      * Get random value.
      */
-    TTK_MODULE_EXPORT int random(int value = RAND_MAX);
+    TTK_MODULE_EXPORT int bounded(int value = RAND_MAX);
 
+}
 }
 
 #endif // TTKTIME_H

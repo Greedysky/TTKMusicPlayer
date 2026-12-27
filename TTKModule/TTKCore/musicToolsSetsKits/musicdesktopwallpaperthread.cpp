@@ -12,7 +12,7 @@ MusicDesktopWallpaperThread::MusicDesktopWallpaperThread(QObject *parent)
       m_random(false),
       m_currentImageIndex(0)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_timer = new QTimer(this);
     setInterval(20 * TTK_DN_S2MS);
@@ -69,7 +69,7 @@ void MusicDesktopWallpaperThread::timeout()
     {
         if(m_random) ///random mode
         {
-            m_currentImageIndex = TTK::random(m_path.count());
+            m_currentImageIndex = TTK::Random::bounded(m_path.count());
         }
         else if(++m_currentImageIndex >= m_path.count())
         {

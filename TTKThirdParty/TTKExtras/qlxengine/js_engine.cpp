@@ -1,6 +1,7 @@
 #include "js_engine.h"
 #include "request.h"
 #include "ttksmartptr.h"
+#include "ttktime.h"
 
 extern "C" {
 #include "quickjs/quickjs.h"
@@ -8,19 +9,17 @@ extern "C" {
 
 #include <thread>
 #include <chrono>
-#include <QRandomGenerator>
 
 // Random bytes for crypto.getRandomValues
 static int rand_bytes_impl(uint8_t* buf, int len) {
-    QRandomGenerator* generator = QRandomGenerator::system();
     int offset = 0;
     while (len - offset >= 4) {
-        const quint32 value = generator->generate();
+        const quint32 value = TTK::Random::generate();
         memcpy(buf + offset, &value, sizeof(value));
         offset += sizeof(value);
     }
     if (offset < len) {
-        const quint32 value = generator->generate();
+        const quint32 value = TTK::Random::generate();
         memcpy(buf + offset, &value, static_cast<size_t>(len - offset));
     }
     return 1;
@@ -725,10 +724,9 @@ bool QuickJSEngine::loadScript(const std::string& scriptCode) {
 void QuickJSEngine::runEventLoop() {
     auto data = impl_->data;
     JSContext* ctx;
-    int executed;
 
     // Process microtasks first
-    while ((executed = JS_ExecutePendingJob(data->runtime, &ctx)) > 0) {}
+    while (JS_ExecutePendingJob(data->runtime, &ctx) > 0) {}
 
     // Process timers
     auto now = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -758,7 +756,7 @@ void QuickJSEngine::runEventLoop() {
         JS_FreeValue(data->context, timer.callback);
 
         // Process any microtasks created by timer callback
-        while ((executed = JS_ExecutePendingJob(data->runtime, &ctx)) > 0) {}
+        while (JS_ExecutePendingJob(data->runtime, &ctx) > 0) {}
     }
 }
 

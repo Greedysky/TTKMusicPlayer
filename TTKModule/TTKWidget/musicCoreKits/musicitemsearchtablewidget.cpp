@@ -60,7 +60,7 @@ void MusicItemSearchTableWidget::createContextMenu(QMenu &menu)
 
 QString MusicItemSearchTableWidget::randSimulation() const noexcept
 {
-    switch(TTK::random(5) + 3)
+    switch(TTK::Random::bounded(5) + 3)
     {
         case 0:  return QString(":/video/lb_video_1");
         case 1:  return QString(":/video/lb_video_2");

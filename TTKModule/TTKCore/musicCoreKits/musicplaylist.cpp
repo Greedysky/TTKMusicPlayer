@@ -68,7 +68,7 @@ MusicPlaylist::MusicPlaylist(QObject *parent)
       m_currentIndex(-1),
       m_playbackMode(TTK::PlayMode::Order)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 }
 
 void MusicPlaylist::setShuffleMode(bool shuffle) noexcept
@@ -232,7 +232,7 @@ void MusicPlaylist::removeQueue() noexcept
 }
 
 #define GENERATE_RANDOM_INDEX(index) \
-    m_currentIndex = m_shuffle.isEnabled() ? find(m_shuffle.setCurrentIndex(index)) : TTK::random(m_mediaList.count());
+    m_currentIndex = m_shuffle.isEnabled() ? find(m_shuffle.setCurrentIndex(index)) : TTK::Random::bounded(m_mediaList.count());
 
 void MusicPlaylist::setCurrentIndex(int index)
 {

@@ -11,7 +11,7 @@ MusicVideoSearchTableWidget::MusicVideoSearchTableWidget(QWidget *parent)
     setColumnCount(9);
     resizeSection(0);
 
-    TTK::initRandom();
+    TTK::Random::init();
 
     TTK_CONNECTIONPOOL_REGISTER(this);
 }

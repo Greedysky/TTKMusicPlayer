@@ -37,7 +37,7 @@ SOURCES += \
 
 
 equals(QT_MAJOR_VERSION, 6):lessThan(QT_MINOR_VERSION, 2){
-    message("Qt6.0.x and 6.1.x not support multimedia")
+    message("Qt6.0.x and 6.1.x does not support multimedia")
 }else{
     HEADERS += $$PWD/musicaudiorecordermodule.h
     SOURCES += $$PWD/musicaudiorecordermodule.cpp

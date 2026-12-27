@@ -7,7 +7,7 @@
 MusicNetworkTestThread::MusicNetworkTestThread(QObject *parent)
     : TTKAbstractThread(parent)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 }
 
 void MusicNetworkTestThread::setUrl(const QString &url) noexcept
@@ -18,7 +18,7 @@ void MusicNetworkTestThread::setUrl(const QString &url) noexcept
 void MusicNetworkTestThread::run()
 {
     const QHostInfo &info = QHostInfo::fromName(m_currentUrl);
-    const int rand = TTK::random(5) + 1;
+    const int rand = TTK::Random::bounded(5) + 1;
 
     TTK::Core::sleep(rand * TTK_DN_S2MS);
 

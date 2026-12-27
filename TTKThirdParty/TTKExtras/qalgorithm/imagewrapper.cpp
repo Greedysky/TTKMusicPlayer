@@ -177,7 +177,7 @@ CubeWavePrivate::CubeWavePrivate()
       m_row(0),
       m_column(0)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 }
 
 void CubeWavePrivate::initialize(int width, int height)
@@ -211,7 +211,7 @@ void CubeWave::input(const QRect &region)
     d->initialize(region.width(), region.height());
     for(int index = 0; index < d->count(); ++index)
     {
-        d->m_data.append(TTK::random(100));
+        d->m_data.append(TTK::Random::bounded(100));
     }
 }
 

@@ -173,6 +173,11 @@ set(LXENGINE_SOURCE_FILES
   qlxengine/quickjs/quickjs.c
 )
 
+if(WIN32)
+  add_definitions(-DWIN32_LEAN_AND_MEAN)
+  add_definitions(-D_WIN32_WINNT=0x0601)
+endif()
+
 #
 set(SYNC_HEADER_FILES
   qsync/qsyncconfig.h

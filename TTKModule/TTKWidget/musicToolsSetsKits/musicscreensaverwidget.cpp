@@ -497,7 +497,7 @@ void MusicScreenSaverBackgroundWidget::backgroundTimeout()
 
     if(!intVector.isEmpty())
     {
-        const int index = intVector[TTK::random(intVector.count())];
+        const int index = intVector[TTK::Random::bounded(intVector.count())];
         const QString &prefix = QString("%1%2%3/").arg(APPCACHE_DIR_FULL, SS_SCREEN_DIR).arg(index);
 
         QPixmap background(prefix + SS_WALLPAPER_NAME);

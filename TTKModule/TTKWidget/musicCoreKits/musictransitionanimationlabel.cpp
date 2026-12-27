@@ -14,7 +14,7 @@ MusicTransitionAnimationLabel::MusicTransitionAnimationLabel(QWidget *parent)
       m_animationEnabled(true),
       m_imageRender(nullptr)
 {
-    TTK::initRandom();
+    TTK::Random::init();
 
     m_animation = new QPropertyAnimation(this, {});
     m_animation->setDuration(200);
@@ -78,7 +78,7 @@ void MusicTransitionAnimationLabel::setPixmap(const QPixmap &pix)
     m_previousPixmap = pixmap;
     m_currentPixmap = pix;
     m_isAnimating = true;
-    m_type = TTKStaticCast(Module, TTK::random(TTKStaticCast(int, Module::MAX)));
+    m_type = TTKStaticCast(Module, TTK::Random::bounded(TTKStaticCast(int, Module::MAX)));
 
     switch(m_type)
     {

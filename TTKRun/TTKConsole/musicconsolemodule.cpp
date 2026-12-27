@@ -140,7 +140,7 @@ bool MusicConsoleModule::initialize()
         {
             if(TTK_FILE_SUFFIX(QFileInfo(path)) != TPL_FILE_SUFFIX)
             {
-                TTK_LOG_STREAM("Media playlist format not support");
+                TTK_LOG_STREAM("Media playlist format does not support");
                 return false;
             }
 

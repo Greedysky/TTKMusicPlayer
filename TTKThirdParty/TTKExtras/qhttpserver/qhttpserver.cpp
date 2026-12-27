@@ -126,7 +126,7 @@ QHttpServer::QHttpServer(QObject *parent)
     STATUS_CODE(502, "Bad Gateway")
     STATUS_CODE(503, "Service Unavailable")
     STATUS_CODE(504, "Gateway Time-out")
-    STATUS_CODE(505, "HTTP Version not supported")
+    STATUS_CODE(505, "HTTP Version is not supported")
     STATUS_CODE(506, "Variant Also Negotiates") // RFC 2295
     STATUS_CODE(507, "Insufficient Storage")    // RFC 4918
     STATUS_CODE(509, "Bandwidth Limit Exceeded")

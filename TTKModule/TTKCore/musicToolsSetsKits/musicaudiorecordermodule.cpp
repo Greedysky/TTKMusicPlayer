@@ -41,7 +41,7 @@ MusicAudioRecorderModule::MusicAudioRecorderModule(QObject *parent)
     const QAudioDevice input_info(QMediaDevices::defaultAudioInput());
     if(!input_info.isFormatSupported(m_formatFile))
     {
-        TTK_WARN_STREAM("Input default format file not supported try to use preferred");
+        TTK_WARN_STREAM("Input default format file is not supported try to use preferred");
         m_formatFile = input_info.preferredFormat();
     }
 
@@ -55,7 +55,7 @@ MusicAudioRecorderModule::MusicAudioRecorderModule(QObject *parent)
     const QAudioDeviceInfo input_info(QAudioDeviceInfo::defaultInputDevice());
     if(!input_info.isFormatSupported(m_formatFile))
     {
-        TTK_WARN_STREAM("Input default format file not supported try to use nearest");
+        TTK_WARN_STREAM("Input default format file is not supported try to use nearest");
         m_formatFile = input_info.nearestFormat(m_formatFile);
     }
 
@@ -63,7 +63,7 @@ MusicAudioRecorderModule::MusicAudioRecorderModule(QObject *parent)
 #endif
     if(!output_info.isFormatSupported(m_formatFile))
     {
-        TTK_WARN_STREAM("Output default format file not supported");
+        TTK_WARN_STREAM("Output default format file is not supported");
     }
 
     int bit = 16;

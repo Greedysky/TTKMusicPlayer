@@ -50,11 +50,20 @@ include($$PWD/../TTKThirdParty.pri)
 include($$PWD/qalgorithm/QAlgorithm.pri)
 include($$PWD/qdlna/QDlna.pri)
 include($$PWD/qhttpserver/QHttpServer.pri)
-include($$PWD/qlxengine/QLXEngine.pri)
 include($$PWD/qsync/QSync.pri)
 include($$PWD/qjson/QJson.pri)
 include($$PWD/qkugou/QKuGou.pri)
 include($$PWD/qrencode/QRencode.pri)
 include($$PWD/qshortcut/QShortCut.pri)
+
+unix{
+    include($$PWD/qlxengine/QLXEngine.pri)
+}else:win32{
+    equals(QT_MAJOR_VERSION, 6):lessThan(QT_MINOR_VERSION, 2){
+        message("Qt6.0 and Qt6.1 does not support")
+    }else{
+        include($$PWD/qlxengine/QLXEngine.pri)
+    }
+}
 
 win32:RC_FILE = $$PWD/$${TARGET}.rc
