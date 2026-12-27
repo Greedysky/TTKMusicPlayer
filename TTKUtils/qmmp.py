@@ -30,7 +30,7 @@ class QmmpCopyModule():
         self._src_directory = src
         self._dst_directory = dst
         self._current_version = ver
-        self._win_src_verions = ("4_8_7", "5_5_1", "6_2_13", "6_8_5")
+        self._win_src_verions = ("4_8_7", "5_5_1", "6_2_13", "6_8_6", "6_12_1")
         self._versions = ("4_8_7",
                           "5_0_2", "5_1_1", "5_2_1", "5_3_2", "5_4_2", "5_5_1", "5_6_3", "5_7_1", "5_8_0", "5_9_9", "5_10_1", "5_11_3", "5_12_12", "5_13_2", "5_14_2", "5_15_2" if not self.is_windows() else "5_15_19",
                           "6_0_4", "6_1_3", "6_2_4" if not self.is_windows() else "6_2_13", "6_3_2", "6_4_3", "6_5_3" if not self.is_windows() else "6_5_11", "6_6_3", "6_7_3", "6_8_3" if not self.is_windows() else "6_8_6", "6_9_3", "6_10_3", "6_11_3", "6_12_1")
@@ -60,7 +60,9 @@ class QmmpCopyModule():
 
             # find win src versions
             if self.is_windows():
-                if version_index >= 25: # 6.8 - x
+                if version_index >= 29: # 6.12 - x
+                    version = self._win_src_verions[4]
+                elif version_index >= 25: # 6.8 - 6.11
                     version = self._win_src_verions[3]
                 elif version_index >= 17: # 6.0 - 6.7
                     version = self._win_src_verions[2]
