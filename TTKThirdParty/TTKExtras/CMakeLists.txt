@@ -20,6 +20,8 @@ cmake_minimum_required(VERSION 3.18.0)
 
 project(TTKExtras)
 
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3 -std=gnu11")
+
 set(TTK_WEB_MODULE "0")
 if(TTK_QT_VERSION VERSION_EQUAL "5")
   set(QT_WEBKIT_MODULE_NAME "libQt5WebKitWidgets")
