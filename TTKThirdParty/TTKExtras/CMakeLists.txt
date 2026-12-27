@@ -100,30 +100,145 @@ else()
   endif()
 endif()
 
-set(HEADER_FILES
+#
+set(ALGORITHM_HEADER_FILES
   qalgorithm/aes.h
   qalgorithm/aes_locl.h
   qalgorithm/cbc128.h
   qalgorithm/deswrapper.h
   qalgorithm/aeswrapper.h
   qalgorithm/imagewrapper.h
+)
+
+set(ALGORITHM_SOURCE_FILES
+  qalgorithm/aes_cbc.cpp
+  qalgorithm/aes_core.cpp
+  qalgorithm/aes_ecb.cpp
+  qalgorithm/cbc128.cpp
+  qalgorithm/deswrapper.cpp
+  qalgorithm/aeswrapper.cpp
+  qalgorithm/imagewrapper.cpp
+)
+
+#
+set(DLNA_HEADER_FILES
   qdlna/qdlna.h
   qdlna/qdlnaclient.h
   qdlna/qdlnafinder.h
   qdlna/qdlnaservice.h
   qdlna/qdlnaxml.h
   qdlna/qdlnafileserver.h
+)
+
+set(DLNA_SOURCE_FILES
+  qdlna/qdlna.cpp
+  qdlna/qdlnaclient.cpp
+  qdlna/qdlnafinder.cpp
+  qdlna/qdlnaxml.cpp
+  qdlna/qdlnafileserver.cpp
+)
+
+#
+set(HTTPSERVER_HEADER_FILES
   qhttpserver/http_parser.h
   qhttpserver/qhttpconnection.h
   qhttpserver/qhttprequest.h
   qhttpserver/qhttpresponse.h
   qhttpserver/qhttpserver.h
   qhttpserver/qhttpserverfwd.h
-  qshortcut/qglobalshortcut.h
-  qshortcut/qglobalshortcut_p.h
+)
+
+set(HTTPSERVER_SOURCE_FILES
+  qhttpserver/http_parser.c
+  qhttpserver/qhttpconnection.cpp
+  qhttpserver/qhttprequest.cpp
+  qhttpserver/qhttpresponse.cpp
+  qhttpserver/qhttpserver.cpp
+)
+
+#
+set(LXENGINE_HEADER_FILES
+  qlxengine/js_engine.h
+  qlxengine/request.h
+  qlxengine/qlxengine.h
+)
+
+set(LXENGINE_SOURCE_FILES
+  qlxengine/js_engine.cpp
+  qlxengine/request.cpp
+  qlxengine/qlxengine.cpp
+  qlxengine/quickjs/dtoa.c
+  qlxengine/quickjs/libregexp.c
+  qlxengine/quickjs/libunicode.c
+  qlxengine/quickjs/quickjs.c
+)
+
+#
+set(SYNC_HEADER_FILES
+  qsync/qsyncconfig.h
+  qsync/qsyncdataitem.h
+  qsync/qsyncutils.h
+  qsync/qsyncdatainterface.h
+  qsync/qsynclistdata.h
+  qsync/qsyncdeletedata.h
+  qsync/qsyncuploaddata.h
+  qsync/qsyncdownloaddata.h
+)
+
+set(SYNC_SOURCE_FILES
+  qsync/qsyncconfig.cpp
+  qsync/qsyncutils.cpp
+  qsync/qsyncdatainterface.cpp
+  qsync/qsynclistdata.cpp
+  qsync/qsyncdeletedata.cpp
+  qsync/qsyncuploaddata.cpp
+  qsync/qsyncdownloaddata.cpp
+)
+
+#
+set(JSON_HEADER_FILES
+  qjson/json.h
+  qjson/QJsonArray.h
+  qjson/QJsonDocument.h
+  qjson/QJsonDummy.h
+  qjson/QJsonObject.h
+  qjson/QJsonParseError.h
+  qjson/QJsonValue.h
+  qjson/QJsonValueRef.h
+  qjson/QJsonParser.h
+  qjson/QJsonRoot.h
+)
+
+set(JSON_SOURCE_FILES
+  qjson/QJsonArray.cpp
+  qjson/QJsonDocument.cpp
+  qjson/QJsonDummy.cpp
+  qjson/QJsonObject.cpp
+  qjson/QJsonParseError.cpp
+  qjson/QJsonValue.cpp
+  qjson/QJsonValueRef.cpp
+  qjson/QJsonParser.cpp
+)
+
+#
+set(KUGOU_HEADER_FILES
   qkugou/qkugouurl.h
   qkugou/qkugouwindow.h
   qkugou/qkugouuiobject.h
+)
+
+set(KUGOU_SOURCE_FILES
+  qkugou/qkugouurl.cpp
+  qkugou/qkugouwindow.cpp
+)
+
+if(WIN32)
+  list(APPEND KUGOU_HEADER_FILES qkugou/miniblink/miniblink.h)
+  list(APPEND KUGOU_SOURCE_FILES qkugou/miniblink/miniblink.cpp)
+endif()
+
+#
+set(RENCODE_HEADER_FILES
   qrencode/bitstream.h
   qrencode/config.h
   qrencode/mask.h
@@ -137,47 +252,9 @@ set(HEADER_FILES
   qrencode/rsecc.h
   qrencode/split.h
   qrencode/qrcodewidget.h
-  qsync/qsyncconfig.h
-  qsync/qsyncdataitem.h
-  qsync/qsyncutils.h
-  qsync/qsyncdatainterface.h
-  qsync/qsynclistdata.h
-  qsync/qsyncdeletedata.h
-  qsync/qsyncuploaddata.h
-  qsync/qsyncdownloaddata.h
-  qjson/json.h
-  qjson/QJsonArray.h
-  qjson/QJsonDocument.h
-  qjson/QJsonDummy.h
-  qjson/QJsonObject.h
-  qjson/QJsonParseError.h
-  qjson/QJsonValue.h
-  qjson/QJsonValueRef.h
-  qjson/QJsonParser.h
-  qjson/QJsonRoot.h
 )
 
-set(SOURCE_FILES
-  qalgorithm/aes_cbc.cpp
-  qalgorithm/aes_core.cpp
-  qalgorithm/aes_ecb.cpp
-  qalgorithm/cbc128.cpp
-  qalgorithm/deswrapper.cpp
-  qalgorithm/aeswrapper.cpp
-  qalgorithm/imagewrapper.cpp
-  qdlna/qdlna.cpp
-  qdlna/qdlnaclient.cpp
-  qdlna/qdlnafinder.cpp
-  qdlna/qdlnaxml.cpp
-  qdlna/qdlnafileserver.cpp
-  qhttpserver/http_parser.c
-  qhttpserver/qhttpconnection.cpp
-  qhttpserver/qhttprequest.cpp
-  qhttpserver/qhttpresponse.cpp
-  qhttpserver/qhttpserver.cpp
-  qshortcut/qglobalshortcut.cpp
-  qkugou/qkugouurl.cpp
-  qkugou/qkugouwindow.cpp
+set(RENCODE_SOURCE_FILES
   qrencode/bitstream.c
   qrencode/mask.c
   qrencode/mmask.c
@@ -189,29 +266,22 @@ set(SOURCE_FILES
   qrencode/rsecc.c
   qrencode/split.c
   qrencode/qrcodewidget.cpp
-  qsync/qsyncconfig.cpp
-  qsync/qsyncutils.cpp
-  qsync/qsyncdatainterface.cpp
-  qsync/qsynclistdata.cpp
-  qsync/qsyncdeletedata.cpp
-  qsync/qsyncuploaddata.cpp
-  qsync/qsyncdownloaddata.cpp
-  qjson/QJsonArray.cpp
-  qjson/QJsonDocument.cpp
-  qjson/QJsonDummy.cpp
-  qjson/QJsonObject.cpp
-  qjson/QJsonParseError.cpp
-  qjson/QJsonValue.cpp
-  qjson/QJsonValueRef.cpp
-  qjson/QJsonParser.cpp
+)
+
+#
+set(SHORTCUT_HEADER_FILES
+  qshortcut/qglobalshortcut.h
+  qshortcut/qglobalshortcut_p.h
+)
+
+set(SHORTCUT_SOURCE_FILES
+  qshortcut/qglobalshortcut.cpp
 )
 
 set(QT_LINK_LIBS TTKLibrary TTKUi)
 
 if(WIN32)
-  list(APPEND SOURCE_FILES qshortcut/qglobalshortcut_win.cpp ${PROJECT_NAME}.rc)
-  list(APPEND HEADER_FILES qkugou/miniblink/miniblink.h)
-  list(APPEND SOURCE_FILES qkugou/miniblink/miniblink.cpp)
+  list(APPEND SHORTCUT_SOURCE_FILES qshortcut/qglobalshortcut_win.cpp ${PROJECT_NAME}.rc)
 elseif(APPLE)
   set(MACOS_VERSION "unknown")
   execute_process(COMMAND /usr/libexec/PlistBuddy -c "Print ProductVersion" /System/Library/CoreServices/SystemVersion.plist OUTPUT_VARIABLE MACOS_VERSION OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -220,9 +290,9 @@ elseif(APPLE)
   # macOS version greater than 10.5 use qglobalshortcut_osx.cpp
   # see https://leopard-adc.pepas.com/documentation/Carbon/Reference/KeyboardLayoutServices/Reference/reference.html
   if(MACOS_VERSION VERSION_GREATER_EQUAL "10.5")
-    list(APPEND SOURCE_FILES qshortcut/qglobalshortcut_osx.cpp)
+    list(APPEND SHORTCUT_SOURCE_FILES qshortcut/qglobalshortcut_osx.cpp)
   else()
-    list(APPEND SOURCE_FILES qshortcut/qglobalshortcut_mac.cpp)
+    list(APPEND SHORTCUT_SOURCE_FILES qshortcut/qglobalshortcut_mac.cpp)
   endif()
 
   # qglobalshortcut_mac.cpp needs this.
@@ -231,8 +301,32 @@ elseif(APPLE)
   # modern API, or at least a dummy fallback.
   list(APPEND QT_LINK_LIBS "-framework Carbon")
 else()
-  list(APPEND SOURCE_FILES qshortcut/qglobalshortcut_x11.cpp)
+  list(APPEND SHORTCUT_SOURCE_FILES qshortcut/qglobalshortcut_x11.cpp)
 endif()
+
+set(HEADER_FILES
+  ${ALGORITHM_HEADER_FILES}
+  ${DLNA_HEADER_FILES}
+  ${HTTPSERVER_HEADER_FILES}
+  ${LXENGINE_HEADER_FILES}
+  ${SYNC_HEADER_FILES}
+  ${JSON_HEADER_FILES}
+  ${KUGOU_HEADER_FILES}
+  ${RENCODE_HEADER_FILES}
+  ${SHORTCUT_HEADER_FILES}
+)
+
+set(SOURCE_FILES
+  ${ALGORITHM_SOURCE_FILES}
+  ${DLNA_SOURCE_FILES}
+  ${HTTPSERVER_SOURCE_FILES}
+  ${LXENGINE_SOURCE_FILES}
+  ${SYNC_SOURCE_FILES}
+  ${JSON_SOURCE_FILES}
+  ${KUGOU_SOURCE_FILES}
+  ${RENCODE_SOURCE_FILES}
+  ${SHORTCUT_SOURCE_FILES}
+)
 
 if(TTK_QT_VERSION VERSION_EQUAL "4")
   qt4_wrap_cpp(MOC_FILES ${HEADER_FILES})
