@@ -18,8 +18,8 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.         *
  ***************************************************************************/
 
-#ifndef QMMPGLOBALSTATIC_H
-#define QMMPGLOBALSTATIC_H
+#ifndef GLOBALSTATIC_H
+#define GLOBALSTATIC_H
 
 #include <QtGlobal>
 #if QT_VERSION >= QT_VERSION_CHECK(5,1,0)
@@ -30,20 +30,20 @@
 
 // Qt 4 compatibility implementation of Qt 5 QGlobalStatic
 template <typename T>
-class QGlobalStatic
+class GlobalStatic
 {
 public:
     typedef T Type;
     typedef T *(*Creator)();
 
-    explicit QGlobalStatic(Creator creator)
+    explicit GlobalStatic(Creator creator)
         : creator_(creator)
         , pointer_(nullptr)
         , destroyed_(false)
     {
     }
 
-    ~QGlobalStatic()
+    ~GlobalStatic()
     {
         Type *p = 0;
         {
@@ -109,7 +109,7 @@ private:
     mutable Type *pointer_;
     mutable bool destroyed_;
 
-    Q_DISABLE_COPY(QGlobalStatic)
+    Q_DISABLE_COPY(GlobalStatic)
 };
 
 
@@ -121,8 +121,7 @@ private:
     {                                               \
         return new TYPE ARGS;                       \
     }                                               \
-    static QGlobalStatic<TYPE> NAME(                \
-        &NAME##_qgs_create)
+    static GlobalStatic<TYPE> NAME(&NAME##_qgs_create); \
 
 #define Q_GLOBAL_STATIC(TYPE, NAME)                 \
     Q_GLOBAL_STATIC_WITH_ARGS(TYPE, NAME, ())

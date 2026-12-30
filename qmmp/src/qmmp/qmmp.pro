@@ -49,7 +49,7 @@ HEADERS += \
     trackinfo.h \
     cueparser.h \
     qmmptextcodec.h \
-    qmmpglobalstatic.h \
+    globalstatic.h \
     regularexpression.h \
     format.h
 

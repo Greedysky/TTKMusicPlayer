@@ -1,6 +1,6 @@
 #include "qmmpaudioengine_p.h"
 #include "qmmpplugincache_p.h"
-#include "qmmpglobalstatic.h"
+#include "globalstatic.h"
 #include "effect.h"
 
 Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, effectCache)
