@@ -46,7 +46,7 @@ OutputWASAPI::~OutputWASAPI()
     uninitialize();
 }
 
-bool OutputWASAPI::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputWASAPI::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     HRESULT result = CoCreateInstance(CLSID_MMDeviceEnumerator, nullptr, CLSCTX_ALL, IID_IMMDeviceEnumerator, (void**)&m_pEnumerator);
     if(result != S_OK)

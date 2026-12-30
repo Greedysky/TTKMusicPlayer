@@ -58,7 +58,7 @@ void EchoPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
-void EchoPlugin::configure(quint32 freq, ChannelMap map)
+void EchoPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     if(channels() != map.count() || sampleRate() != freq)
     {

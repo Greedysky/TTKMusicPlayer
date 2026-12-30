@@ -3,7 +3,7 @@
 class AudioParametersPrivate
 {
 public:
-    quint32 srate = 0;
+    quint32 freq = 0;
     ChannelMap chanMap;
     Qmmp::AudioFormat format = Qmmp::PCM_S16;
     int sampleSize = 2;
@@ -30,10 +30,10 @@ AudioParameters::AudioParameters(AudioParameters &&other) noexcept
     std::swap(d, other.d);
 }
 
-AudioParameters::AudioParameters(quint32 srate, const ChannelMap &map, Qmmp::AudioFormat format)
+AudioParameters::AudioParameters(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
     : d(new AudioParametersPrivate)
 {
-    d->srate = srate;
+    d->freq = freq;
     d->chanMap = map;
     d->format = format;
     d->sampleSize = sampleSize(format);
@@ -47,7 +47,7 @@ AudioParameters::~AudioParameters()
 
 AudioParameters&  AudioParameters::operator=(const AudioParameters &other)
 {
-    d->srate = other.sampleRate();
+    d->freq = other.sampleRate();
     d->chanMap = other.channelMap();
     d->format = other.format();
     d->sampleSize = other.sampleSize();
@@ -63,7 +63,7 @@ AudioParameters& AudioParameters::operator=(AudioParameters &&other) noexcept
 
 bool AudioParameters::operator==(const AudioParameters &other) const
 {
-    return d->srate == other.sampleRate() && d->chanMap == other.channelMap() && d->format == other.format() &&
+    return d->freq == other.sampleRate() && d->chanMap == other.channelMap() && d->format == other.format() &&
            d->validBitsPerSample == other.validBitsPerSample();
 }
 
@@ -74,7 +74,7 @@ bool AudioParameters::operator!=(const AudioParameters &other) const
 
 quint32 AudioParameters::sampleRate() const
 {
-    return d->srate;
+    return d->freq;
 }
 
 int AudioParameters::channels() const
@@ -162,7 +162,7 @@ QString AudioParameters::toString() const
         }
     }
 
-    return QString("%1 Hz, {%2}, %3").arg(d->srate).arg(d->chanMap.toString(), name);
+    return QString("%1 Hz, {%2}, %3").arg(d->freq).arg(d->chanMap.toString(), name);
 }
 
 int AudioParameters::sampleSize(Qmmp::AudioFormat format)

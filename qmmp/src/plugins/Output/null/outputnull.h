@@ -31,7 +31,7 @@ class OutputNull : public Output
 public:
     OutputNull();
 
-    virtual bool initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format) override final;
+    virtual bool initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format) override final;
 
     virtual qint64 latency() override final;
     virtual qint64 writeAudio(unsigned char *data, qint64 maxSize) override final;

@@ -49,7 +49,7 @@ void BitcrusherPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
-void BitcrusherPlugin::configure(quint32 freq, ChannelMap map)
+void BitcrusherPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     if(channels() != map.count())
     {

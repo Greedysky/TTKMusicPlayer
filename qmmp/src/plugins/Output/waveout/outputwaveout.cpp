@@ -57,7 +57,7 @@ OutputWaveOut::~OutputWaveOut()
     uninitialize();
 }
 
-bool OutputWaveOut::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputWaveOut::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     Q_UNUSED(format);
     m_totalWritten = 0;

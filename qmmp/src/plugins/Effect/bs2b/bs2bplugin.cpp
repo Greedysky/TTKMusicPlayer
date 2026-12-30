@@ -32,7 +32,7 @@ void Bs2bPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
-void Bs2bPlugin::configure(quint32 freq, ChannelMap map)
+void Bs2bPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     Effect::configure(freq, map);
     bs2b_set_srate(m_handler, freq);

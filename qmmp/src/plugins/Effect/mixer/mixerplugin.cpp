@@ -173,7 +173,7 @@ void MixerPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
-void MixerPlugin::configure(quint32 freq, ChannelMap map)
+void MixerPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     switch(m_type)
     {

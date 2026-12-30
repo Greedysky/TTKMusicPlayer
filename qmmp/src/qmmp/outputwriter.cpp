@@ -27,7 +27,7 @@ OutputWriter::~OutputWriter()
     delete[] m_output_buf;
 }
 
-bool OutputWriter::initialize(quint32 freq, ChannelMap map)
+bool OutputWriter::initialize(quint32 freq, const ChannelMap &map)
 {
     m_in_params = AudioParameters(freq, map, Qmmp::PCM_FLOAT);
     m_output = Output::create();

@@ -8,12 +8,12 @@ Dithering::Dithering()
     clearHistory();
 }
 
-void Dithering::configure(quint32 srate, ChannelMap map)
+void Dithering::configure(quint32 freq, const ChannelMap &map)
 {
     m_chan = map.count();
     m_required = false;
     clearHistory();
-    Effect::configure(srate, map);
+    Effect::configure(freq, map);
 }
 
 void Dithering::setFormats(Qmmp::AudioFormat in, Qmmp::AudioFormat out)

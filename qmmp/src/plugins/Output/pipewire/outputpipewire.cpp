@@ -84,7 +84,7 @@ void OutputPipeWire::onStateChanged(void *data, enum pw_stream_state old,
     }
 }
 
-bool OutputPipeWire::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputPipeWire::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     static const pw_core_events coreEvents = {
         .version = PW_VERSION_CORE_EVENTS,

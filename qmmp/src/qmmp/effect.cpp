@@ -65,7 +65,7 @@ Effect::~Effect()
     delete d;
 }
 
-void Effect::configure(quint32 freq, ChannelMap map)
+void Effect::configure(quint32 freq, const ChannelMap &map)
 {
     d->freq = freq;
     d->chanMap = map;

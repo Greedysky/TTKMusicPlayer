@@ -12,25 +12,25 @@ ChannelConverter::~ChannelConverter()
     m_tmp_buf = nullptr;
 }
 
-void ChannelConverter::configure(quint32 srate, ChannelMap in_map)
+void ChannelConverter::configure(quint32 freq, const ChannelMap &map)
 {
-    Effect::configure(srate, m_out_map);
+    Effect::configure(freq, m_out_map);
     delete[] m_tmp_buf;
 
-    if((m_disabled = (in_map == m_out_map)))
+    if((m_disabled = (map == m_out_map)))
         return;
 
-    if((m_disabled = (in_map.count() == 1 && m_out_map.count() == 1)))
+    if((m_disabled = (map.count() == 1 && m_out_map.count() == 1)))
         return;
 
-    m_in_map = in_map;
-    m_tmp_buf = new float[QMMP_BLOCK_FRAMES * in_map.count()];
-    m_tmp_size = QMMP_BLOCK_FRAMES * in_map.count();
+    m_in_map = map;
+    m_tmp_buf = new float[QMMP_BLOCK_FRAMES * map.count()];
+    m_tmp_size = QMMP_BLOCK_FRAMES * map.count();
 
     QStringList reorderStringList;    
     for(int i = 0; i < m_out_map.count(); ++i)
     {
-        m_reorder_array[i] = m_out_map.indexOf(in_map.at(i % in_map.count()));
+        m_reorder_array[i] = m_out_map.indexOf(map.at(i % map.count()));
         reorderStringList << QString::number(m_reorder_array[i]);
     }
 
@@ -39,7 +39,7 @@ void ChannelConverter::configure(quint32 srate, ChannelMap in_map)
     {
         static const QList<Qmmp::ChannelPosition> leftChannels = {Qmmp::CHAN_FRONT_LEFT, Qmmp::CHAN_SIDE_LEFT, Qmmp::CHAN_REAR_LEFT};
         //remapping is not necessary
-        if((m_disabled = (leftChannels.contains(in_map.first()) && leftChannels.contains(m_out_map.first()))))
+        if((m_disabled = (leftChannels.contains(map.first()) && leftChannels.contains(m_out_map.first()))))
             return;
 
         //swap channels
@@ -47,7 +47,7 @@ void ChannelConverter::configure(quint32 srate, ChannelMap in_map)
         m_reorder_array[1] = 0;
     }
 
-    qDebug("ChannelConverter: {%s} ==> {%s}; {%s}", qPrintable(in_map.toString()), qPrintable(m_out_map.toString()), qPrintable(reorderStringList.join(",")));
+    qDebug("ChannelConverter: {%s} ==> {%s}; {%s}", qPrintable(map.toString()), qPrintable(m_out_map.toString()), qPrintable(reorderStringList.join(",")));
 }
 
 void ChannelConverter::applyEffect(Buffer *b)

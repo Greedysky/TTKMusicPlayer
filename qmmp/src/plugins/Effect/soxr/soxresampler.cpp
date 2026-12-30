@@ -35,7 +35,7 @@ void SoXResampler::applyEffect(Buffer *b)
     }
 }
 
-void SoXResampler::configure(quint32 freq, ChannelMap map)
+void SoXResampler::configure(quint32 freq, const ChannelMap &map)
 {
     deinit();
     if(freq != m_sampleRate)

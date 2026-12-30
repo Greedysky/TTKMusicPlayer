@@ -44,12 +44,12 @@ void SonicPlugin::applyEffect(Buffer *b)
     } while(samplesWritten > 0);
 }
 
-void SonicPlugin::configure(quint32 srate, ChannelMap map)
+void SonicPlugin::configure(quint32 freq, const ChannelMap &map)
 {
-    Effect::configure(srate, map);
+    Effect::configure(freq, map);
 
     deinit();
-    m_stream = sonicCreateStream(srate, map.count());
+    m_stream = sonicCreateStream(freq, map.count());
     sonicSetVolume(m_stream, 1);
     sonicSetQuality(m_stream, 0);
 

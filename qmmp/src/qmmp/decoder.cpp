@@ -81,15 +81,15 @@ void Decoder::setReplayGainInfo(const QMap<Qmmp::ReplayGainKey, double> &rg)
     d->replayGain = rg;
 }
 
-void Decoder::configure(quint32 srate, const ChannelMap &map, Qmmp::AudioFormat format)
+void Decoder::configure(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
-    configure(AudioParameters(srate, map, format));
+    configure(AudioParameters(freq, map, format));
 }
 
-void Decoder::configure(quint32 srate, int channels, Qmmp::AudioFormat f)
+void Decoder::configure(quint32 freq, int channels, Qmmp::AudioFormat f)
 {
     qDebug("Decoder: using internal channel order");
-    configure(AudioParameters(srate, ChannelMap(channels), f));
+    configure(AudioParameters(freq, ChannelMap(channels), f));
 }
 
 void Decoder::configure(const AudioParameters &p)

@@ -30,7 +30,7 @@ OutputALSA::~OutputALSA()
     free(pcm_name);
 }
 
-bool OutputALSA::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputALSA::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     if(pcm_handle)
         return false;

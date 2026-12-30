@@ -32,7 +32,7 @@ public:
     virtual ~EchoPlugin();
 
     virtual void applyEffect(Buffer *b) override final;
-    virtual void configure(quint32 freq, ChannelMap map) override final;
+    virtual void configure(quint32 freq, const ChannelMap &map) override final;
 
     void setDelay(int delay);
     void setFeedback(int feedback);

@@ -32,7 +32,7 @@ public:
     explicit ChannelConverter(ChannelMap out_map);
     ~ChannelConverter();
 
-    virtual void configure(quint32 srate, ChannelMap in_map) override final;
+    virtual void configure(quint32 freq, const ChannelMap &map) override final;
     virtual void applyEffect(Buffer *b) override final;
 
 private:

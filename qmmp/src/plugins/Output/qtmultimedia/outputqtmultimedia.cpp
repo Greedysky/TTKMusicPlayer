@@ -27,7 +27,7 @@ OutputQtMultimedia::~OutputQtMultimedia()
         m_control->deleteLater();
 }
 
-bool OutputQtMultimedia::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputQtMultimedia::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     QAudioFormat qformat;
     qformat.setSampleRate(freq);

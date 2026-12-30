@@ -51,10 +51,10 @@ public:
     /*!
      * Prepares object for usage.
      * Subclasses that reimplement this function must call the base implementation.
-     * \param srate Sample rate.
+     * \param freq Sample rate.
      * \param map Map of channels.
      */
-    virtual void configure(quint32 srate, ChannelMap map);
+    virtual void configure(quint32 freq, const ChannelMap &map);
     /*!
      * Returns samplerate.
      */

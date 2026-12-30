@@ -33,7 +33,7 @@ OutputDirectSound::~OutputDirectSound()
     uninitialize();
 }
 
-bool OutputDirectSound::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputDirectSound::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     m_latency = 0;
     DSBUFFERDESC bufferDesc;

@@ -35,7 +35,7 @@ public:
     virtual ~SonicPlugin();
 
     virtual void applyEffect(Buffer *b) override final;
-    virtual void configure(quint32 srate, ChannelMap map) override final;
+    virtual void configure(quint32 freq, const ChannelMap &map) override final;
 
     void setRatio(int ratio);
 

@@ -46,11 +46,11 @@ public:
     AudioParameters();
     /*!
      * Constructs audio settings with the given parameters.
-     * \param srate Sampling rate.
+     * \param freq Sampling rate.
      * \param map Channel map.
      * \param format PCM data format.
      */
-    AudioParameters(quint32 srate, const ChannelMap &map, Qmmp::AudioFormat format);
+    AudioParameters(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format);
     /*!
      * Destructor.
      */

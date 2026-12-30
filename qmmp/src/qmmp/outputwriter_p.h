@@ -53,7 +53,7 @@ public:
      * \param map Map of channels.
      * @return initialization result (\b true - success, \b false - failure)
      */
-    bool initialize(quint32 freq, ChannelMap map);
+    bool initialize(quint32 freq, const ChannelMap &map);
     /*!
      * Requests playback to pause. If it was paused already, playback should resume.
      */

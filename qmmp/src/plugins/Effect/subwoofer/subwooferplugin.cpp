@@ -112,7 +112,7 @@ void SubwooferPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
-void SubwooferPlugin::configure(quint32 freq, ChannelMap map)
+void SubwooferPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     if(sampleRate() != freq)
     {

@@ -23,7 +23,7 @@ OutputPortAudio::~OutputPortAudio()
     }
 }
 
-bool OutputPortAudio::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputPortAudio::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     PaError err = Pa_Initialize();
     if(err != paNoError)

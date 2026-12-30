@@ -30,7 +30,7 @@ OutputPulseAudio::~OutputPulseAudio()
     instance = nullptr;
 }
 
-bool OutputPulseAudio::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputPulseAudio::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     if(!(m_loop = pa_mainloop_new()))
     {

@@ -32,7 +32,7 @@ public:
     virtual ~BitcrusherPlugin();
 
     virtual void applyEffect(Buffer *b) override final;
-    virtual void configure(quint32 freq, ChannelMap map) override final;
+    virtual void configure(quint32 freq, const ChannelMap &map) override final;
 
     void setDepth(double depth);
     void setDownsample(double downsample);
