@@ -97,6 +97,7 @@ HEADERS += \
     $$PWD/ttkfileinterface.h \
     $$PWD/ttkfunctor.h \
     $$PWD/ttkglobalinterface.h \
+    $$PWD/ttkglobalstatic.h \
     $$PWD/ttkinitialization.h \
     $$PWD/ttkitemdelegate.h \
     $$PWD/ttklexicalcast.h \

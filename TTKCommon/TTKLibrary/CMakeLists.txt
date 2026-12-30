@@ -54,6 +54,7 @@ set(HEADER_FILES
   ${TTK_COMMON_LIB_DIR}/ttkfileinterface.h
   ${TTK_COMMON_LIB_DIR}/ttkfunctor.h
   ${TTK_COMMON_LIB_DIR}/ttkglobalinterface.h
+  ${TTK_COMMON_LIB_DIR}/ttkglobalstatic.h
   ${TTK_COMMON_LIB_DIR}/ttkinitialization.h
   ${TTK_COMMON_LIB_DIR}/ttkitemdelegate.h
   ${TTK_COMMON_LIB_DIR}/ttklexicalcast.h
