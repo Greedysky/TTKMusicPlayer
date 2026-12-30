@@ -1,4 +1,5 @@
 #include "qmmpplugincache_p.h"
+#include "qmmpglobalstatic.h"
 #include "output.h"
 
 #include <QCoreApplication>

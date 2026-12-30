@@ -1,4 +1,5 @@
 #include "qmmpplugincache_p.h"
+#include "qmmpglobalstatic.h"
 #include "fileinputsource_p.h"
 #include "emptyinputsource_p.h"
 #include "inputsource.h"

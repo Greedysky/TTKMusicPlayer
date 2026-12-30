@@ -1,6 +1,7 @@
 #include <QSettings>
 #include "qmmpaudioengine_p.h"
 #include "qmmpplugincache_p.h"
+#include "qmmpglobalstatic.h"
 #include "abstractengine.h"
 
 Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, engineCache)

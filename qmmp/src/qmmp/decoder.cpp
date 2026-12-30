@@ -1,5 +1,6 @@
 #include <QDir>
 #include "qmmpplugincache_p.h"
+#include "qmmpglobalstatic.h"
 #include "decoderfactory.h"
 
 Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, decoderCache)
