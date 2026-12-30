@@ -51,7 +51,7 @@ public:
      * \param format Audio format
      * @return initialization result (\b true - success, \b false - failure)
      */
-    virtual bool initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format) = 0;
+    virtual bool initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format) = 0;
     /*!
      * Returns output interface latency in milliseconds.
      */
@@ -144,7 +144,7 @@ protected:
      * \param map Map of channels.
      * \param format Audio format.
      */
-    void configure(quint32 freq, ChannelMap map, Qmmp::AudioFormat format);
+    void configure(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format);
 
 private:
     OutputPrivate *d;

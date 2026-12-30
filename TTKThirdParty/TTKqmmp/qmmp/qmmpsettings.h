@@ -131,7 +131,7 @@ public:
      * \param use_files Use or not use files with covers.
      * This parameter doesn't take effect in embedded covers.
      */
-    void setCoverSettings(QStringList inc, QStringList exc, int depth, bool use_files);
+    void setCoverSettings(const QStringList &inc, const QStringList &exc, int depth, bool use_files);
     /*!
      * Returns \b true if global proxy is enabled, otherwise returns \b false
      */

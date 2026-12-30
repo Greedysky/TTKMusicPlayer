@@ -65,7 +65,7 @@ public:
     Q_DECLARE_FLAGS(VolumeFlags, VolumeFlag)
 
     /*!
-     * Object constructor.
+     * Constructor.
      */
     Volume();
     /*!

@@ -71,16 +71,16 @@ public:
     /*!
      * Adds external visualization \b visual.
      */
-    static void add(Visual*visual);
+    static void add(Visual *visual);
     /*!
      * Removes external visualization \b visual.
      */
-    static void remove(Visual*);
+    static void remove(Visual *visual);
     /*!
      * Prepares visual plugins for usage.
      * \param parent Parent widget.
      * \param receiver Receiver object.
-     * \param member A slot to receive changes of active visualizations list.
+     * \param slot A slot to receive changes of active visualizations list.
      */
     static void initialize(QWidget *parent, QObject *receiver = nullptr, const char *member = nullptr);
     /*!

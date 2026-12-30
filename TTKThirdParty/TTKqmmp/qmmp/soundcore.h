@@ -117,7 +117,7 @@ public:
     /*!
      *  This function returns file path or stream url.
      */
-    QString path() const;
+    const QString path() const;
     /*!
      * Returns a pointer to the SoundCore instance.
      */

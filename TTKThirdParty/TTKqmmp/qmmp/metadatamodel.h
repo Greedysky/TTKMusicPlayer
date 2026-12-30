@@ -43,12 +43,26 @@ public:
      * \param suffix Localized suffix of property (i.e. kbit, kbps, etc).
      */
     MetaDataItem(const QString &name, const QVariant &value, const QString &suffix = QString());
+    /*!
+     * Constructs a copy of \b other.
+     */
     MetaDataItem(const MetaDataItem &other);
+    /*!
+     * Move-constructs a MetaDataItem instance, making it point at the same object that \b other was pointing to.
+     */
     MetaDataItem(MetaDataItem &&other) noexcept;
+    /*!
+     * Destructor.
+     */
     ~MetaDataItem();
-
-    MetaDataItem& operator=(const MetaDataItem &other);
-    MetaDataItem& operator=(MetaDataItem &&other) noexcept;
+    /*!
+     * Assigns \b other to this MetaDataItem instance and returns a reference to this instance.
+     */
+    MetaDataItem &operator=(const MetaDataItem &other);
+    /*!
+     * Move-assigns \b other to this MetaDataItem instance.
+     */
+    MetaDataItem &operator=(MetaDataItem &&other) noexcept;
 
     /*!
      * Returns localized name of property.
@@ -93,10 +107,10 @@ public:
      */
     enum DialogHint
     {
-        IsCoverEditable = 0x1,      /*!< Enable cover editor. */
-        CompletePropertyList = 0x2, /*!< Show properties from \b extraProperties() only (ignore other sources) */
-        IsCueEditable = 0x4,        /*!< Enable CUE editor. */
-        IsLyricsEditable = 0x08     /*!< Enable Lyrics editor. */
+        IsCoverEditable = 0x01,      /*!< Enable cover editor. */
+        CompletePropertyList = 0x02, /*!< Show properties from \b extraProperties() only (ignore other sources) */
+        IsCueEditable = 0x04,        /*!< Enable CUE editor. */
+        IsLyricsEditable = 0x08      /*!< Enable Lyrics editor. */
     };
     Q_DECLARE_FLAGS(DialogHints, DialogHint)
 
@@ -163,14 +177,11 @@ public:
      */
     virtual QString lyrics() const;
     /*!
-     * Sets lyrics.
-     * \param content Lyrics.
-     * Subclass should reimplement this function. Default implementation does nothing.
+     * Sets song lyrics. Default implementation does nothing.
      */
     virtual void setLyrics(const QString &content);
     /*!
-     * Removes lyrics.
-     * Subclass should reimplement this function. Default implementation does nothing.
+     * Removes song lyrics. Default implementation calls setLyrics(QString()).
      */
     virtual void removeLyrics();
     /*!
@@ -180,7 +191,7 @@ public:
     /*!
      * Returns details dialog hints.
      */
-    const DialogHints &dialogHints() const;
+    DialogHints dialogHints() const;
 
 protected:
     /*!

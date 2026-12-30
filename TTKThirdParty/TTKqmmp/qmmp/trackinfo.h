@@ -43,6 +43,9 @@ public:
      * Constructs a new TrackInfo that is a copy of the given \b other
      */
     TrackInfo(const TrackInfo &other);
+    /*!
+     * Move-constructs a TrackInfo instance, making it point at the same object that \b other was pointing to.
+     */
     TrackInfo(TrackInfo &&other) noexcept;
     /*!
      * Destructor.
@@ -64,6 +67,9 @@ public:
      * Makes a copy of the given \b info
      */
     TrackInfo& operator=(const TrackInfo &other);
+    /*!
+     * Move-assigns \b info to this TrackInfo instance.
+     */
     TrackInfo& operator=(TrackInfo &&other) noexcept;
     /*!
      * Returns \b true if this FileInfo object refers to \b info; otherwise returns \b false.
@@ -179,7 +185,7 @@ public:
     void clear();
 
     /*!
-     * Swap TrackInfo.
+     * Swaps TrackInfo object \b other with this instance.
      */
     void swap(TrackInfo &other);
 
