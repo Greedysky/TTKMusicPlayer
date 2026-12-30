@@ -46,6 +46,9 @@ public:
      * Constructs a copy of \b other.
      */
     EqSettings(const EqSettings &other);
+    /*!
+     * Move-constructs a EqSettings instance, making it point at the same object that \b other was pointing to.
+     */
     EqSettings(EqSettings &&other) noexcept;
     /*!
      * Constructs an empty equalizer settings (0 dB, disabled)
@@ -99,6 +102,9 @@ public:
      * Assigns equalizer settings \b s to this settings.
      */
     EqSettings& operator=(const EqSettings &other);
+    /*!
+     * Move-assigns \b s to this EqSettings instance.
+     */
     EqSettings& operator=(EqSettings &&other) noexcept;
     /*!
      * Returns \b true if equalizer settins \b s is equal to this settings; otherwise returns false.

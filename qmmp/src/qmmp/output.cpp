@@ -3,15 +3,16 @@
 
 #include <QCoreApplication>
 
+Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, outputCache)
+
 class OutputPrivate
 {
 public:
     static void loadPlugins()
     {
-        if(cache)
+        if(outputCache.exists())
             return;
 
-        cache = new QList<QmmpPluginCache *>;
         QSettings settings(Qmmp::configFile(), QSettings::IniFormat);
         for(const QString &filePath : Qmmp::findPlugins("Output"))
         {
@@ -21,7 +22,7 @@ public:
                 delete item;
                 continue;
             }
-            cache->append(item);
+            outputCache->append(item);
         }
 
         QmmpPluginCache::cleanup(&settings);
@@ -30,9 +31,9 @@ public:
 
     static void cleanup()
     {
-        if(cache)
+        if(outputCache.exists())
         {
-            qDeleteAll(*cache);
+            qDeleteAll(*outputCache);
         }
     }
 
@@ -41,11 +42,7 @@ public:
     Qmmp::AudioFormat format = Qmmp::PCM_UNKNOWN;
     int sampleSize = 0;
 
-    static QList<QmmpPluginCache*> *cache;
-
 };
-
-QList<QmmpPluginCache*> *OutputPrivate::cache = nullptr;
 
 
 Output::Output()
@@ -56,7 +53,7 @@ Output::Output()
 
 Output::~Output()
 {
-
+	delete d;
 }
 
 void Output::configure(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
@@ -116,7 +113,7 @@ Output *Output::create()
 {
     OutputPrivate::loadPlugins();
     Output *output = nullptr;
-    if(OutputPrivate::cache->isEmpty())
+    if(outputCache->isEmpty())
     {
         qDebug("Output: unable to find output plugins");
         return output;
@@ -131,7 +128,7 @@ QList<OutputFactory *> Output::factories()
 {
     OutputPrivate::loadPlugins();
     QList<OutputFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*OutputPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*outputCache))
     {
         if(item->outputFactory())
             list.append(item->outputFactory());
@@ -142,7 +139,7 @@ QList<OutputFactory *> Output::factories()
 QString Output::file(const OutputFactory *factory)
 {
     OutputPrivate::loadPlugins();
-    for(const QmmpPluginCache *item : qAsConst(*OutputPrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*outputCache))
     {
         if(item->shortName() == factory->properties().shortName)
             return item->file();
@@ -177,12 +174,12 @@ OutputFactory *Output::currentFactory()
     QString name = settings.value("Output/current_plugin", "oss4").toString();
 #  endif
 #endif
-    for(QmmpPluginCache *item : qAsConst(*OutputPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*outputCache))
     {
         if(item->shortName() == name && item->outputFactory())
             return item->outputFactory();
     }
-    if(!OutputPrivate::cache->isEmpty())
-        return OutputPrivate::cache->at(0)->outputFactory();
+    if(!outputCache->isEmpty())
+        return outputCache->at(0)->outputFactory();
     return nullptr;
 }

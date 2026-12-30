@@ -32,7 +32,7 @@ class QMMP_EXPORT ChannelMap : public QList<Qmmp::ChannelPosition>
 public:
     /*!
      * Constructs channel mapping with internal order.
-     * \param channels Number channels
+     * \param channels Number of channels
      */
     explicit ChannelMap(int channels = 0);
 

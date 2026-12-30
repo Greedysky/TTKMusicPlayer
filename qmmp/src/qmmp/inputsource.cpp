@@ -5,21 +5,16 @@
 
 #include <QCoreApplication>
 
+Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, inputCache)
+
 class InputSourcePrivate
 {
 public:
-    InputSourcePrivate(const QString &source)
-        : path(source)
-    {
-
-    }
-
     static void loadPlugins()
     {
-        if(cache)
+        if(inputCache.exists())
             return;
 
-        cache = new QList<QmmpPluginCache*>;
         QSettings settings(Qmmp::configFile(), QSettings::IniFormat);
         for(const QString &filePath : Qmmp::findPlugins("Transports"))
         {
@@ -29,7 +24,7 @@ public:
                 delete item;
                 continue;
             }
-            cache->append(item);
+            inputCache->append(item);
         }
 
         disabledNames = settings.value("Transports/disabled_plugins").toStringList();
@@ -39,9 +34,9 @@ public:
 
     static void cleanup()
     {
-        if(cache)
+        if(inputCache.exists())
         {
-            qDeleteAll(*cache);
+            qDeleteAll(*inputCache);
         }
     }
 
@@ -52,20 +47,18 @@ public:
     QHash<QString, QString> streamInfo;
     bool hasMetaData = false, hasStreamInfo = false;
 
-    static QList<QmmpPluginCache*> *cache;
     static QStringList disabledNames;
 
 };
 
 QStringList InputSourcePrivate::disabledNames;
-QList<QmmpPluginCache*> *InputSourcePrivate::cache = nullptr;
 
 
 InputSource::InputSource(const QString &source, QObject *parent)
     : QObject(parent),
-      d(new InputSourcePrivate(source))
+      d(new InputSourcePrivate)
 {
-
+	d->path = source;
 }
 
 InputSource::~InputSource()
@@ -88,7 +81,7 @@ void InputSource::stop()
 
 }
 
-QString InputSource::path() const
+const QString InputSource::path() const
 {
     return d->path;
 }
@@ -183,7 +176,7 @@ QList<InputSourceFactory *> InputSource::factories()
 {
     InputSourcePrivate::loadPlugins();
     QList<InputSourceFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*InputSourcePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*inputCache))
     {
         if(item->inputSourceFactory())
             list.append(item->inputSourceFactory());
@@ -195,7 +188,7 @@ QList<InputSourceFactory *> InputSource::enabledFactories()
 {
     InputSourcePrivate::loadPlugins();
     QList<InputSourceFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*InputSourcePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*inputCache))
     {
         if(InputSourcePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -208,9 +201,9 @@ QList<InputSourceFactory *> InputSource::enabledFactories()
 QString InputSource::file(const InputSourceFactory *factory)
 {
     InputSourcePrivate::loadPlugins();
-    auto it = std::find_if(InputSourcePrivate::cache->constBegin(), InputSourcePrivate::cache->constEnd(),
+    auto it = std::find_if(inputCache->constBegin(), inputCache->constEnd(),
                            [factory](const QmmpPluginCache *item) { return item->shortName() == factory->properties().shortName; } );
-    return it == InputSourcePrivate::cache->constEnd() ? QString() : (*it)->file();
+    return it == inputCache->constEnd() ? QString() : (*it)->file();
 }
 
 QStringList InputSource::protocols()
@@ -218,7 +211,7 @@ QStringList InputSource::protocols()
     InputSourcePrivate::loadPlugins();
     QStringList protocolList;
 
-    for(const QmmpPluginCache *item : qAsConst(*InputSourcePrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*inputCache))
     {
         if(InputSourcePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -234,7 +227,7 @@ QList<RegularExpression> InputSource::regExps()
     InputSourcePrivate::loadPlugins();
     QList<RegularExpression> regExpList;
 
-    for(QmmpPluginCache *item : qAsConst(*InputSourcePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*inputCache))
     {
         if(InputSourcePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -247,7 +240,7 @@ QList<RegularExpression> InputSource::regExps()
 InputSourceFactory *InputSource::findByUrl(const QString &url)
 {
     InputSourcePrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*InputSourcePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*inputCache))
     {
         if(InputSourcePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -263,7 +256,7 @@ InputSourceFactory *InputSource::findByUrl(const QString &url)
         }
     }
 
-    for(QmmpPluginCache *item : qAsConst(*InputSourcePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*inputCache))
     {
         if(InputSourcePrivate::disabledNames.contains(item->shortName()))
             continue;

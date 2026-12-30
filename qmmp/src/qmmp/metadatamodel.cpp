@@ -169,7 +169,7 @@ bool MetaDataModel::isReadOnly() const
     return d->readOnly;
 }
 
-const MetaDataModel::DialogHints &MetaDataModel::dialogHints() const
+MetaDataModel::DialogHints MetaDataModel::dialogHints() const
 {
     return d->dialogHints;
 }

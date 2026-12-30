@@ -5,6 +5,7 @@
 #include <QSettings>
 #include <QFileInfo>
 #include <QPluginLoader>
+#include <QCoreApplication>
 #include "visual.h"
 #include "statehandler.h"
 #include "visualfactory.h"
@@ -56,6 +57,19 @@ public:
                 factories->append(factory);
                 files->insert(factory, filePath);
             }
+        }
+
+        qAddPostRoutine(VisualPrivate::cleanup);
+    }
+
+    static void cleanup()
+    {
+        if(factories)
+        {
+            qDeleteAll(visualMap);
+            qDeleteAll(*factories);
+            delete factories;
+            delete files;
         }
     }
 

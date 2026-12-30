@@ -2,6 +2,8 @@
 #include "qmmpplugincache_p.h"
 #include "decoderfactory.h"
 
+Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, decoderCache)
+
 class DecoderPrivate
 {
 public:
@@ -13,10 +15,9 @@ public:
 
     static void loadPlugins()
     {
-        if(cache)
+        if(decoderCache.exists())
             return;
 
-        cache = new QList<QmmpPluginCache*>;
         QSettings settings(Qmmp::configFile(), QSettings::IniFormat);
         QVariantHash priorities = settings.value("Decoder/priorities").toHash();
         for(const QString &filePath : Qmmp::findPlugins("Input"))
@@ -28,25 +29,25 @@ public:
                 continue;
             }
             item->setPriority(priorities.value(item->shortName(), item->priority()).toInt());
-            cache->append(item);
+            decoderCache->append(item);
         }
 
         disabledNames = settings.value("Decoder/disabled_plugins").toStringList();
-        std::stable_sort(cache->begin(), cache->end(), _pluginCacheLessComparator);
+        std::stable_sort(decoderCache->begin(), decoderCache->end(), _pluginCacheLessComparator);
         QmmpPluginCache::cleanup(&settings);
         qAddPostRoutine(DecoderPrivate::cleanup);
     }
 
     static void cleanup()
     {
-        if(cache)
+        if(decoderCache.exists())
         {
             QSettings settings(Qmmp::configFile(), QSettings::IniFormat);
-            for(QmmpPluginCache *item : qAsConst(*cache))
+            for(QmmpPluginCache *item : qAsConst(*decoderCache))
             {
                 item->update(&settings);
+                delete item;
             }
-            qDeleteAll(*cache);
         }
     }
 
@@ -57,13 +58,11 @@ public:
     QMap<Qmmp::MetaData, QString> metaData;
     QMap<Qmmp::ReplayGainKey, double> replayGain; //replay gain information
 
-    static QList<QmmpPluginCache*> *cache;
     static QStringList disabledNames;
 
 };
 
 QStringList DecoderPrivate::disabledNames;
-QList<QmmpPluginCache*> *DecoderPrivate::cache = nullptr;
 
 
 Decoder::Decoder(QIODevice *input)
@@ -168,7 +167,7 @@ QMap<Qmmp::TrackProperty, QString> Decoder::properties() const
 QString Decoder::file(const DecoderFactory *factory)
 {
     DecoderPrivate::loadPlugins();
-    for(const QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(item->shortName() == factory->properties().shortName)
             return item->file();
@@ -181,7 +180,7 @@ QStringList Decoder::protocols()
     DecoderPrivate::loadPlugins();
     QStringList protocolList;
 
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -242,7 +241,7 @@ DecoderFactory *Decoder::findByMime(const QString &type)
         return nullptr;
 
     DecoderPrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -256,7 +255,7 @@ DecoderFactory *Decoder::findByMime(const QString &type)
 DecoderFactory *Decoder::findByContent(QIODevice *input)
 {
     DecoderPrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -270,7 +269,7 @@ DecoderFactory *Decoder::findByContent(QIODevice *input)
 DecoderFactory *Decoder::findByProtocol(const QString &p)
 {
     DecoderPrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -285,7 +284,7 @@ QList<DecoderFactory *> Decoder::findByFileExtension(const QString &path)
 {
     QList<DecoderFactory*> filtered;
     DecoderFactory *fact = nullptr;
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -328,7 +327,7 @@ bool Decoder::isEnabled(const DecoderFactory *factory)
 void Decoder::setPriority(const DecoderFactory *factory, int priority)
 {
     DecoderPrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(item->shortName() == factory->properties().shortName)
         {
@@ -337,7 +336,7 @@ void Decoder::setPriority(const DecoderFactory *factory, int priority)
             QVariantHash priorities = settings.value("Decoder/priorities").toHash();
             priorities.insert(item->shortName(), priority);
             settings.setValue("Decoder/priorities", priorities);
-            std::stable_sort(DecoderPrivate::cache->begin(), DecoderPrivate::cache->end(), DecoderPrivate::_pluginCacheLessComparator);
+            std::stable_sort(decoderCache->begin(), decoderCache->end(), DecoderPrivate::_pluginCacheLessComparator);
             break;
         }
     }
@@ -346,7 +345,7 @@ void Decoder::setPriority(const DecoderFactory *factory, int priority)
 int Decoder::priority(const DecoderFactory *factory)
 {
     DecoderPrivate::loadPlugins();
-    for(const QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(item->shortName() == factory->properties().shortName)
             return item->priority();
@@ -358,7 +357,7 @@ QList<DecoderFactory *> Decoder::factories()
 {
     DecoderPrivate::loadPlugins();
     QList<DecoderFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(item->decoderFactory())
             list.append(item->decoderFactory());
@@ -370,7 +369,7 @@ QList<DecoderFactory *> Decoder::enabledFactories()
 {
     DecoderPrivate::loadPlugins();
     QList<DecoderFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -385,7 +384,7 @@ QStringList Decoder::nameFilters()
 {
     DecoderPrivate::loadPlugins();
     QStringList filters;
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -399,7 +398,7 @@ QStringList Decoder::contentTypes()
 {
     DecoderPrivate::loadPlugins();
     QStringList types;
-    for(QmmpPluginCache *item : qAsConst(*DecoderPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*decoderCache))
     {
         if(DecoderPrivate::disabledNames.contains(item->shortName()))
             continue;

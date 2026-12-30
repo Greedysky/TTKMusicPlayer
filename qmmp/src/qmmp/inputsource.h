@@ -77,7 +77,7 @@ public:
     /*!
      * Returns input source path or url.
      */
-    QString path() const;
+    const QString path() const;
     /*!
      * Returns start position in ms;
      */

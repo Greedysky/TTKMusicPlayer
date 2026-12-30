@@ -105,7 +105,7 @@ public:
     /*!
      * Sets audio settings.
      * \param soft_volume State of software volume.
-     * \param format Preferd output format. Supported values: Qmmp::PCM_S16, Qmmp::PCM_S24, Qmmp::PCM_S32.
+     * \param format Preferd output format. Supported values: Qmmp::PCM_S16LE, Qmmp::PCM_S24LE, Qmmp::PCM_S32LE.
      * \param use_dithering Enable/Disable audio dithering.
      */
     void setAudioSettings(bool soft_volume, Qmmp::AudioFormat format, bool use_dithering);
@@ -131,7 +131,7 @@ public:
      * \param use_files Use or not use files with covers.
      * This parameter doesn't take effect in embedded covers.
      */
-    void setCoverSettings(QStringList inc, QStringList exc, int depth, bool use_files);
+    void setCoverSettings(const QStringList &inc, const QStringList &exc, int depth, bool use_files);
     /*!
      * Returns \b true if global proxy is enabled, otherwise returns \b false
      */

@@ -149,7 +149,11 @@ qint64 OutputWaveOut::writeAudio(unsigned char *data, qint64 maxSize)
     CopyMemory (allocptr, data, maxSize);                         // Here we can call any modification output functions we want....
 
     if((hg = GlobalAlloc (GMEM_MOVEABLE | GMEM_ZEROINIT, sizeof (WAVEHDR))) == nullptr) // now make a header and WRITE IT!
+    {
+        GlobalUnlock (hg2);
+        GlobalFree   (hg2);
         return -1;
+    }
 
     wh                   = (wavehdr_tag*)GlobalLock (hg);
     wh->dwBufferLength   = maxSize;
@@ -159,6 +163,8 @@ qint64 OutputWaveOut::writeAudio(unsigned char *data, qint64 maxSize)
     {
         GlobalUnlock (hg);
         GlobalFree   (hg);
+        GlobalUnlock (hg2);
+        GlobalFree   (hg2);
         return -1;
     }
 
@@ -166,6 +172,8 @@ qint64 OutputWaveOut::writeAudio(unsigned char *data, qint64 maxSize)
     {
         GlobalUnlock (hg);
         GlobalFree   (hg);
+        GlobalUnlock (hg2);
+        GlobalFree   (hg2);
         return -1;
     }
 

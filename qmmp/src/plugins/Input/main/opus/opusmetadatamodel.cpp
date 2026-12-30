@@ -86,11 +86,11 @@ void OpusMetaDataModel::removeCover()
     {
         bool save = false;
         TagLib::List<TagLib::FLAC::Picture *> list = tag->pictureList();
-        for(uint i = 0; i < list.size(); ++i)
+        for(TagLib::FLAC::Picture *p : qAsConst(list))
         {
-            if(list[i]->type() == TagLib::FLAC::Picture::FrontCover)
+            if(p->type() == TagLib::FLAC::Picture::FrontCover)
             {
-                tag->removePicture(list[i], false);
+                tag->removePicture(p, true);
                 save = true;
             }
         }

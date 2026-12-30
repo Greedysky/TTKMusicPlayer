@@ -150,7 +150,7 @@ void CueParser::loadData(const QByteArray &data, QmmpTextCodec *codec)
         }
         else if(words[0] == "INDEX" && words[1] == "01")
         {
-            if(d->tracks.isEmpty())
+            if(d->tracks.isEmpty() || words.size() < 3)
                 continue;
 
             d->tracks.last()->offset = d->getLength(words[2]);
@@ -335,7 +335,10 @@ void CueParser::setProperties(const QMap<Qmmp::TrackProperty, QString> &properti
 void CueParser::setMetaData(int track, Qmmp::MetaData key, const QVariant &value)
 {
     if(track < 1 || track > d->tracks.count())
+    {
         qWarning("CueParser: invalid track number: %d", track);
+        return;
+    }
 
     d->tracks.at(track - 1)->info.setValue(key, value);
 }

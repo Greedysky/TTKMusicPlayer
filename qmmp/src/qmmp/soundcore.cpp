@@ -139,7 +139,7 @@ bool SoundCore::nextTrackAccepted() const
     return d->nextState == SoundCorePrivate::SAME_ENGINE;
 }
 
-QString SoundCore::path() const
+const QString SoundCore::path() const
 {
     return d->path;
 }
@@ -361,7 +361,7 @@ bool SoundCore::event(QEvent *e)
 {
     if(e->type() == EVENT_STATE_CHANGED)
     {
-        Qmmp::State st = ((StateChangedEvent *) e)->currentState();
+        Qmmp::State st = (static_cast<StateChangedEvent *>(e))->currentState();
         emit stateChanged(st);
         if(st == Qmmp::Stopped)
         {
@@ -371,12 +371,12 @@ bool SoundCore::event(QEvent *e)
     }
     else if(e->type() == EVENT_STREAM_INFO_CHANGED)
     {
-        d->streamInfo = ((StreamInfoChangedEvent *) e)->streamInfo();
+        d->streamInfo = (static_cast<StreamInfoChangedEvent *>(e))->streamInfo();
         emit streamInfoChanged();
     }
     else if(e->type() == EVENT_TRACK_INFO_CHANGED)
     {
-        d->info = ((TrackInfoEvent *) e)->trackInfo();
+        d->info = (static_cast<TrackInfoEvent *>(e))->trackInfo();
         emit trackInfoChanged();
     }
     else if(e->type() == EVENT_NEXT_TRACK_REQUEST)

@@ -3,6 +3,8 @@
 #include "qmmpplugincache_p.h"
 #include "abstractengine.h"
 
+Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, engineCache)
+
 class AbstractEnginePrivate
 {
 public:
@@ -14,10 +16,9 @@ public:
 
     static void loadPlugins()
     {
-        if(cache)
+        if(engineCache.exists())
             return;
 
-        cache = new QList<QmmpPluginCache*>;
         QSettings settings(Qmmp::configFile(), QSettings::IniFormat);
         QVariantHash priorities = settings.value("Engine/priorities").toHash();
         for(const QString &filePath : Qmmp::findPlugins("Engines"))
@@ -29,32 +30,29 @@ public:
                 continue;
             }
             item->setPriority(priorities.value(item->shortName(), item->priority()).toInt());
-            cache->append(item);
+            engineCache->append(item);
         }
 
         disabledNames = settings.value("Engine/disabled_plugins").toStringList();
-        std::stable_sort(cache->begin(), cache->end(), _pluginCacheLessComparator);
+        std::stable_sort(engineCache->begin(), engineCache->end(), _pluginCacheLessComparator);
         QmmpPluginCache::cleanup(&settings);
         qAddPostRoutine(AbstractEnginePrivate::cleanup);
     }
 
     static void cleanup()
     {
-        if(cache)
+        if(engineCache.exists())
         {
-            qDeleteAll(*cache);
+            qDeleteAll(*engineCache);
         }
     }
 
     QMutex mutex;
-
-    static QList<QmmpPluginCache*> *cache;
     static QStringList disabledNames;
 
 };
 
 QStringList AbstractEnginePrivate::disabledNames;
-QList<QmmpPluginCache*> *AbstractEnginePrivate::cache = nullptr;
 
 
 AbstractEngine::AbstractEngine(QObject *parent)
@@ -86,7 +84,7 @@ AbstractEngine *AbstractEngine::create(InputSource *s, QObject *parent)
         return engine;
 
     AbstractEnginePrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(AbstractEnginePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -110,7 +108,7 @@ QList<EngineFactory *> AbstractEngine::factories()
 {
     AbstractEnginePrivate::loadPlugins();
     QList<EngineFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(item->engineFactory())
             list.append(item->engineFactory());
@@ -122,7 +120,7 @@ QList<EngineFactory *> AbstractEngine::enabledFactories()
 {
     AbstractEnginePrivate::loadPlugins();
     QList<EngineFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(AbstractEnginePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -136,7 +134,7 @@ QStringList AbstractEngine::nameFilters()
 {
     AbstractEnginePrivate::loadPlugins();
     QStringList filters;
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(AbstractEnginePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -150,7 +148,7 @@ QStringList AbstractEngine::contentTypes()
 {
     AbstractEnginePrivate::loadPlugins();
     QStringList types;
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(AbstractEnginePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -163,7 +161,7 @@ QStringList AbstractEngine::contentTypes()
 EngineFactory *AbstractEngine::findByFilePath(const QString &source)
 {
     AbstractEnginePrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(AbstractEnginePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -211,7 +209,7 @@ bool AbstractEngine::isEnabled(const AbstractEngine *engine)
 QString AbstractEngine::file(const EngineFactory *factory)
 {
     AbstractEnginePrivate::loadPlugins();
-    for(const QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(item->shortName() == factory->properties().shortName)
             return item->file();
@@ -224,7 +222,7 @@ QStringList AbstractEngine::protocols()
     AbstractEnginePrivate::loadPlugins();
     QStringList protocolList;
 
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(AbstractEnginePrivate::disabledNames.contains(item->shortName()))
             continue;
@@ -238,7 +236,7 @@ QStringList AbstractEngine::protocols()
 void AbstractEngine::setPriority(const EngineFactory *factory, int priority)
 {
     AbstractEnginePrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(item->shortName() == factory->properties().shortName)
         {
@@ -247,7 +245,7 @@ void AbstractEngine::setPriority(const EngineFactory *factory, int priority)
             QVariantHash priorities = settings.value("Engine/priorities").toHash();
             priorities.insert(item->shortName(), priority);
             settings.setValue("Engine/priorities", priorities);
-            std::stable_sort(AbstractEnginePrivate::cache->begin(), AbstractEnginePrivate::cache->end(), AbstractEnginePrivate::_pluginCacheLessComparator);
+            std::stable_sort(engineCache->begin(), engineCache->end(), AbstractEnginePrivate::_pluginCacheLessComparator);
             break;
         }
     }
@@ -256,7 +254,7 @@ void AbstractEngine::setPriority(const EngineFactory *factory, int priority)
 int AbstractEngine::priority(const EngineFactory *factory)
 {
     AbstractEnginePrivate::loadPlugins();
-    for(const QmmpPluginCache *item : qAsConst(*AbstractEnginePrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*engineCache))
     {
         if(item->shortName() == factory->properties().shortName)
             return item->priority();

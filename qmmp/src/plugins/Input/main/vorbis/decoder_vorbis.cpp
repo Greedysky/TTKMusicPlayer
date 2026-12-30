@@ -108,6 +108,7 @@ bool DecoderVorbis::initialize()
     if(chmap.isEmpty())
     {
         qWarning("DecoderVorbis: unsupported number of channels: %d", chan);
+        ov_clear(&oggfile);
         return false;
     }
 

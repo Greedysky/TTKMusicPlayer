@@ -2,7 +2,7 @@
 #include <QtEndian>
 #include "audioconverter.h"
 
-#define SAMPLES_PER_CHUNCK 64
+#define SAMPLES_PER_CHUNCK (64)
 
 #define INT_TO_FLOAT(TYPE,SWAP,in,out,samples,offset,max) \
 { \

@@ -41,7 +41,7 @@ public:
     };
 
     /*!
-     * Constructor.
+     * Constructs default audio parameters.
      */
     AudioParameters();
     /*!
@@ -60,11 +60,17 @@ public:
      * Constructs a copy of \b other.
      */
     AudioParameters(const AudioParameters &other);
+    /*!
+     * Move-constructs a AudioParameters instance, making it point at the same object that \b other was pointing to.
+     */
     AudioParameters(AudioParameters &&other) noexcept;
     /*!
      * Assigns audio parameters \b p to this parameters.
      */
     AudioParameters& operator=(const AudioParameters &other);
+    /*!
+     * Move-assigns \b p to this AudioParameters instance.
+     */
     AudioParameters& operator=(AudioParameters &&other) noexcept;
     /*!
      * Returns \b true if parameters \b p is equal to this parameters; otherwise returns \b false.

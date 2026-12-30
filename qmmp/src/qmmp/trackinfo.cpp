@@ -100,7 +100,7 @@ QString TrackInfo::value(Qmmp::MetaData key) const
     return d->metaData.value(key);
 }
 
- QString TrackInfo::value(Qmmp::TrackProperty key) const
+QString TrackInfo::value(Qmmp::TrackProperty key) const
 {
     return d->properties.value(key);
 }

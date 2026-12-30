@@ -34,9 +34,13 @@ FFmpegMetaDataModel::FFmpegMetaDataModel(const QString &path, bool readOnly)
         }
         if(c)
         {
-            AVPacket pkt;
-            av_read_frame(in, &pkt);
-            m_image.loadFromData(QByteArray((const char*)pkt.data, pkt.size));
+            AVPacket *pkt = av_packet_alloc();
+            if(!av_read_frame(in, pkt))
+            {
+                m_image.loadFromData(QByteArray((const char*)pkt->data, pkt->size));
+                av_packet_unref(pkt);
+            }
+            av_packet_free(&pkt);
         }
 
         avformat_close_input(&in);

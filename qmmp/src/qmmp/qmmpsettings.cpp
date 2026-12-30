@@ -174,7 +174,7 @@ bool QmmpSettings::useCoverFiles() const
     return d->coverUseFiles;
 }
 
-void QmmpSettings::setCoverSettings(QStringList inc, QStringList exc, int depth, bool use_files)
+void QmmpSettings::setCoverSettings(const QStringList &inc, const QStringList &exc, int depth, bool use_files)
 {
     d->coverInclude = inc;
     d->coverExclude = exc;

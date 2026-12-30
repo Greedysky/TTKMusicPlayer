@@ -113,6 +113,7 @@ void Recycler::clear()
     m_current_count = 0;
     m_add_index = 0;
     m_done_index = 0;
+    m_blocked= nullptr;
 }
 
 size_t Recycler::samples() const

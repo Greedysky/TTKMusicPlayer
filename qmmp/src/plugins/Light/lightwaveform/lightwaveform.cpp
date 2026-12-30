@@ -130,6 +130,15 @@ LightWaveFormScanner::~LightWaveFormScanner()
 
 bool LightWaveFormScanner::scan(const QString &path)
 {
+    //removing previous objects, just in case
+    stop();
+
+    //skip streams
+    if(path.contains("://") && InputSource::findByUrl(path))
+    {
+        return false;
+    }
+
     InputSource *source = InputSource::create(path, this);
     if(!source->initialize())
     {

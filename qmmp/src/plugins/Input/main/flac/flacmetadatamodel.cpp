@@ -155,7 +155,7 @@ void FLACMetaDataModel::removeCover()
         {
             if(p->type() == TagLib::FLAC::Picture::FrontCover)
             {
-                m_tag->removePicture(p, false);
+                m_tag->removePicture(p, true);
                 save = true;
             }
         }

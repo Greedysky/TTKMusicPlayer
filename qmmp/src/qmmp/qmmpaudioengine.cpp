@@ -519,7 +519,7 @@ void QmmpAudioEngine::flush(bool final)
 
         while((m_output->recycler()->full() || m_output->recycler()->blocked()) && (!m_done && !m_finish))
         {
-            if(m_seekTime > 0)
+            if(m_seekTime >= 0)
             {
                 m_output_at = 0;
                 m_output->recycler()->mutex()->unlock();

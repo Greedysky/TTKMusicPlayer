@@ -153,13 +153,12 @@ void SettingsDialog::getCardDevices(int card)
 void SettingsDialog::getMixerDevices(QString card)
 {
     m_ui.mixerDeviceComboBox->clear();
-    snd_mixer_t *mixer;
-    snd_mixer_elem_t *current;
 
-    if(getMixer(&mixer, card) < 0)
+    snd_mixer_t *mixer = getMixer(card);
+    if(!mixer)
         return;
 
-    current = snd_mixer_first_elem(mixer);
+    snd_mixer_elem_t *current = snd_mixer_first_elem(mixer);
 
     while(current)
     {
@@ -169,6 +168,8 @@ void SettingsDialog::getMixerDevices(QString card)
             m_ui.mixerDeviceComboBox->addItem(QString(sname));
         current = snd_mixer_elem_next(current);
     }
+
+    snd_mixer_close(mixer);
 }
 
 void SettingsDialog::setText(int n)
@@ -197,41 +198,43 @@ void SettingsDialog::accept()
     QDialog::accept();
 }
 
-int SettingsDialog::getMixer(snd_mixer_t **mixer, QString card)
+snd_mixer_t *SettingsDialog::getMixer(QString card)
 {
     int err;
+    snd_mixer_t *mixer = nullptr;
 
-    if((err = snd_mixer_open(mixer, 0)) < 0)
+    if((err = snd_mixer_open(&mixer, 0)) < 0)
     {
-        qWarning("SettingsDialog(ALSA): alsa_get_mixer(): "
-                 "Failed to open empty mixer: %s", snd_strerror(-err));
-        mixer = nullptr;
-        return -1;
-    }
-    if((err = snd_mixer_attach(*mixer, card.toLatin1().constData())) < 0)
-    {
-        qWarning("SettingsDialog(ALSA): alsa_get_mixer(): "
-                 "Attaching to mixer %s failed: %s", qPrintable(card), snd_strerror(-err));
-        return -1;
-    }
-    if((err = snd_mixer_selem_register(*mixer, nullptr, nullptr)) < 0)
-    {
-        qWarning("SettingsDialog(ALSA): alsa_get_mixer(): "
-                 "Failed to register mixer: %s", snd_strerror(-err));
-        return -1;
-    }
-    if((err = snd_mixer_load(*mixer)) < 0)
-    {
-        qWarning("SettingsDialog(ALSA): alsa_get_mixer(): Failed to load mixer: %s",
-                 snd_strerror(-err));
-        return -1;
+        qWarning("SettingsDialog(ALSA): Failed to open empty mixer: %s", snd_strerror(err));
+        return nullptr;
     }
 
-    return(*mixer != nullptr);
+    if((err = snd_mixer_attach(mixer, card.toLatin1().constData())) < 0)
+    {
+        qWarning("SettingsDialog(ALSA): Attaching to mixer %s failed: %s", qPrintable(card), snd_strerror(err));
+        snd_mixer_close(mixer);
+        return nullptr;
+    }
+
+    if((err = snd_mixer_selem_register(mixer, nullptr, nullptr)) < 0)
+    {
+        qWarning("SettingsDialog(ALSA): Failed to register mixer: %s", snd_strerror(err));
+        snd_mixer_close(mixer);
+        return nullptr;
+    }
+
+    if((err = snd_mixer_load(mixer)) < 0)
+    {
+        qWarning("SettingsDialog(ALSA): Failed to load mixer: %s", snd_strerror(err));
+        snd_mixer_close(mixer);
+        return nullptr;
+    }
+
+    return mixer;
 }
 
 void SettingsDialog::showMixerDevices(int d)
 {
-    if(0<=d && d<m_cards.count())
+    if(0 <= d && d < m_cards.count())
         getMixerDevices(m_cards.at(d));
 }

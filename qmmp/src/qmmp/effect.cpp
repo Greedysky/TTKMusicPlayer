@@ -2,6 +2,8 @@
 #include "qmmpplugincache_p.h"
 #include "effect.h"
 
+Q_GLOBAL_STATIC(QList<QmmpPluginCache *>, effectCache)
+
 class EffectPrivate
 {
 public:
@@ -12,10 +14,9 @@ public:
 
     static void loadPlugins()
     {
-        if(cache)
+        if(effectCache.exists())
             return;
 
-        cache = new QList<QmmpPluginCache *>;
         QSettings settings(Qmmp::configFile(), QSettings::IniFormat);
         for(const QString &filePath : Qmmp::findPlugins("Effect"))
         {
@@ -25,19 +26,19 @@ public:
                 delete item;
                 continue;
             }
-            cache->append(item);
+            effectCache->append(item);
         }
 
-        std::stable_sort(cache->begin(), cache->end(), _effectCacheCompareFunc);
+        std::stable_sort(effectCache->begin(), effectCache->end(), _effectCacheCompareFunc);
         enabledNames = settings.value("Effect/enabled_plugins").toStringList();
         qAddPostRoutine(EffectPrivate::cleanup);
     }
 
     static void cleanup()
     {
-        if(cache)
+        if(effectCache.exists())
         {
-            qDeleteAll(*cache);
+            qDeleteAll(*effectCache);
         }
     }
 
@@ -46,12 +47,10 @@ public:
     int channels = 0;
     ChannelMap chanMap;
 
-    static QList<QmmpPluginCache*> *cache;
     static QStringList enabledNames;
 
 };
 
-QList<QmmpPluginCache*> *EffectPrivate::cache = nullptr;
 QStringList EffectPrivate::enabledNames;
 
 
@@ -110,7 +109,7 @@ QList<EffectFactory *> Effect::factories()
 {
     EffectPrivate::loadPlugins();
     QList<EffectFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*EffectPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*effectCache))
     {
         if(item->effectFactory())
             list.append(item->effectFactory());
@@ -122,7 +121,7 @@ QList<EffectFactory *> Effect::enabledFactories()
 {
     EffectPrivate::loadPlugins();
     QList<EffectFactory *> list;
-    for(QmmpPluginCache *item : qAsConst(*EffectPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*effectCache))
     {
         if(EffectPrivate::enabledNames.contains(item->shortName()) && item->effectFactory())
             list.append(item->effectFactory());
@@ -133,7 +132,7 @@ QList<EffectFactory *> Effect::enabledFactories()
 QString Effect::file(const EffectFactory *factory)
 {
     EffectPrivate::loadPlugins();
-    for(const QmmpPluginCache *item : qAsConst(*EffectPrivate::cache))
+    for(const QmmpPluginCache *item : qAsConst(*effectCache))
     {
         if(item->shortName() == factory->properties().shortName)
             return item->file();
@@ -179,7 +178,7 @@ bool Effect::isEnabled(const EffectFactory *factory)
 EffectFactory *Effect::findFactory(const QString &shortName)
 {
     EffectPrivate::loadPlugins();
-    for(QmmpPluginCache *item : qAsConst(*EffectPrivate::cache))
+    for(QmmpPluginCache *item : qAsConst(*effectCache))
     {
         if(item->shortName() == shortName)
             return item->effectFactory();
