@@ -14,7 +14,7 @@ Qmmp::ChannelPosition OutputOSS4::m_oss_pos[16] =
     Qmmp::CHAN_SIDE_LEFT,    //5 = left surround
     Qmmp::CHAN_SIDE_RIGHT,   //6 = right surround
     Qmmp::CHAN_REAR_LEFT,    //7 = left rear
-    Qmmp::CHAN_REAR_LEFT,    //8 = right rear
+    Qmmp::CHAN_REAR_RIGHT,   //8 = right rear
     Qmmp::CHAN_NULL,
     Qmmp::CHAN_NULL,
     Qmmp::CHAN_NULL,

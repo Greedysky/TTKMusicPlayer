@@ -162,8 +162,8 @@ VolumeSettings VolumeOSS::volume() const
         return vol;
 
     ioctl(m_mixer_fd, cmd, &v);
-    vol.left = (v & 0xFF00) >> 8;
-    vol.right = (v & 0x00FF);
+    vol.left = (v & 0x00FF);
+    vol.right = (v & 0xFF00) >> 8;
     return vol;
 }
 

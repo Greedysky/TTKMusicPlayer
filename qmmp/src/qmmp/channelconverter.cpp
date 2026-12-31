@@ -16,6 +16,7 @@ void ChannelConverter::configure(quint32 freq, const ChannelMap &map)
 {
     Effect::configure(freq, m_out_map);
     delete[] m_tmp_buf;
+    m_tmp_buf = nullptr;
 
     if((m_disabled = (map == m_out_map)))
         return;

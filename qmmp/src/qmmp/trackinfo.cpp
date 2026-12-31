@@ -10,15 +10,15 @@ public:
 
     }
 
-    void clear(TrackInfo::Parts parts)
+    void clear(TrackInfo::Parts p)
     {
-        if(parts & TrackInfo::MetaData)
+        if(p & TrackInfo::MetaData)
             metaData.clear();
-        if(parts & TrackInfo::Properties)
+        if(p & TrackInfo::Properties)
             properties.clear();
-        if(parts & TrackInfo::ReplayGainInfo)
+        if(p & TrackInfo::ReplayGainInfo)
             replayGainInfo.clear();
-        parts &= ~parts;
+        parts &= ~p;
     }
 
     QMap<Qmmp::MetaData, QString> metaData;
