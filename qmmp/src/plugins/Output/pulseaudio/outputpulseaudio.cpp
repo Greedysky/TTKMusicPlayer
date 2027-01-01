@@ -94,6 +94,7 @@ bool OutputPulseAudio::initialize(quint32 freq, const ChannelMap &map, Qmmp::Aud
 #endif
     default:
         ss.format = PA_SAMPLE_S16LE;
+        format = Qmmp::PCM_S16LE;
     }
 
     ss.channels = map.count();

@@ -197,14 +197,12 @@ static void flac_callback_metadata(const FLAC__StreamDecoder *,
     {
         qDebug("DecoderFLAC: getting metadata info");
 
-        data->total_samples =
-            (unsigned)(metadata->data.stream_info.total_samples
-                       & 0xffffffff);
-        data->bits_per_sample =
-            metadata->data.stream_info.bits_per_sample;
+        data->total_samples = metadata->data.stream_info.total_samples;
+        data->bits_per_sample = metadata->data.stream_info.bits_per_sample;
         data->channels = metadata->data.stream_info.channels;
         data->sample_rate = metadata->data.stream_info.sample_rate;
-        data->length = data->total_samples * 1000 / data->sample_rate;
+        if(data->sample_rate > 0)
+            data->length = data->total_samples * 1000 / data->sample_rate;
 
         if(metadata->data.stream_info.total_samples > 0 && data->length > 0)
         {
@@ -394,9 +392,15 @@ bool DecoderFLAC::initialize()
         return false;
     }
 
-    if(!FLAC__stream_decoder_process_until_end_of_metadata(
-                m_data->decoder))
+    if(!FLAC__stream_decoder_process_until_end_of_metadata(m_data->decoder))
     {
+        qWarning("DecoderFLAC: unable to process metadata");
+        return false;
+    }
+
+    if(!m_data->sample_rate)
+    {
+        qWarning("DecoderFLAC: invalid sample rate");
         return false;
     }
 
@@ -453,6 +457,9 @@ int DecoderFLAC::bitrate() const
 
 void DecoderFLAC::seek(qint64 time)
 {
+    if(m_data->length <= 0)
+        return;
+
     m_totalBytes = audioParameters().sampleRate() *
                    audioParameters().channels() *
                    audioParameters().sampleSize() * time / 1000;
@@ -539,7 +546,7 @@ void DecoderFLAC::next()
     if(m_parser && m_track + 1 <= m_parser->count())
     {
         m_track++;
-        m_offset = m_parser->duration(m_track);
+        m_offset = m_parser->offset(m_track);
         m_length = m_parser->duration(m_track);
         length_in_bytes = audioParameters().sampleRate() *
                           audioParameters().channels() *

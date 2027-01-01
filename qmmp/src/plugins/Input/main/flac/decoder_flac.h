@@ -24,9 +24,8 @@
 #include <FLAC/all.h>
 #include <qmmp/decoder.h>
 
-#define MAX_SUPPORTED_CHANNELS 2
 #define SAMPLES_PER_WRITE 512
-#define SAMPLE_BUFFER_SIZE ((FLAC__MAX_BLOCK_SIZE + SAMPLES_PER_WRITE) * MAX_SUPPORTED_CHANNELS * (32/8))
+#define SAMPLE_BUFFER_SIZE ((FLAC__MAX_BLOCK_SIZE + SAMPLES_PER_WRITE) * FLAC__MAX_CHANNELS * (32/8))
 
 class CueParser;
 
@@ -38,7 +37,7 @@ struct flac_data
     int abort = 0; /* abort playing (due to an error) */
 
     qint64 length = 0;
-    qint64 total_samples = 0;
+    FLAC__uint64 total_samples = 0;
 
     FLAC__byte sample_buffer[SAMPLE_BUFFER_SIZE];
     unsigned sample_buffer_fill = 0;

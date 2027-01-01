@@ -36,7 +36,10 @@ LADSPAHost::LADSPAHost(QObject *parent)
         const int id = settings.value("id").toInt();
         auto it = std::find_if(m_plugins.constBegin(), m_plugins.constEnd(), [id](const LADSPAPlugin *p){ return p->unique_id == id; });
         if(it == m_plugins.constEnd())
+        {
+            settings.endGroup();
             continue;
+        }
 
         LADSPAPlugin *plugin = *it;
         LADSPAEffect *effect = createEffect(plugin);
